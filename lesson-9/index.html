@@ -71,6 +71,17 @@ textarea{width:100%;min-height:90px;padding:10px;border:1px solid #cbd5e1;border
 .clues li{cursor:pointer;padding:3px 6px;border-radius:6px;font-size:14px}
 .clues li:hover{background:#f1f5f9}
 .clues li.sel{background:var(--hl);font-weight:700}
+.clues li.done{color:var(--ok)}
+.clues li.done::after{content:" \2713";font-weight:700}
+.xw-cell input.given{color:var(--acc)}
+.xw-bank-title{margin:14px 0 4px;font-size:15px}
+.xw-chip{border:1px solid var(--acc);background:#eff6ff;color:var(--ink);border-radius:999px;padding:7px 13px;font-size:15px;cursor:pointer;font-family:inherit}
+.xw-chip b{color:var(--acc)}
+.xw-chip .gl{color:var(--mut);font-size:13px}
+.xw-chip:hover{background:var(--hl)}
+.xw-chip.done{opacity:.45;text-decoration:line-through}
+.xw-msg{color:#b45309;font-weight:700;min-height:1.4em;margin:4px 0}
+#xw-progress{font-size:17px}
 /* decode */
 .code-table{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;max-width:720px}
 .code-cell{text-align:center}
@@ -160,7 +171,11 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
 <main>
 <section class="card" id="p1">
 <h2>Part 1 &middot; Crossword Puzzle</h2>
-<p class="sub">Read each clue and write the target word from Lesson 9 (base form). Click a clue or a square to choose a word, then type. The number in brackets shows how many letters the word has.</p>
+<p class="sub">Read each clue and write the target word from Lesson 9 (base form). Click a clue or a square to choose a word, then type &mdash; or tap a word in the <b>word bank</b> below and it fills in for you. When a word is complete, it is checked right away: green = correct, red letters = try again. The number in brackets shows how many letters the word has.</p>
+<p class="score" id="xw-progress">已完成 0 / 24 個單字</p>
+<h4 class="xw-bank-title">Word bank 單字銀行 &mdash; 先點選格子裡的一個單字，再點這裡的單字</h4>
+<div class="bank" id="xw-bank"></div>
+<p class="xw-msg" id="xw-bank-msg" aria-live="polite"></p>
 <div class="xw-wrap">
 <div>
 <div class="xw-grid" id="xw-grid"></div>
@@ -169,6 +184,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
 <button class="btn ghost" id="xw-hint" type="button">Hint (one letter)</button>
 <button class="btn ghost" id="xw-reveal" type="button">Reveal word</button>
 <button class="btn warn" id="xw-clear" type="button">Clear word</button>
+<button class="btn ghost" id="xw-first" type="button">給我每個字的第一個字母</button>
 </div>
 <p class="score" id="xw-score"></p>
 </div>
@@ -468,8 +484,9 @@ function buildXW(){
   g.addEventListener('input',function(e){
     var inp=e.target; if(!inp.dataset.sol) return;
     inp.value=inp.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,1);
-    inp.classList.remove('correct','wrong');
+    inp.classList.remove('correct','wrong','given');
     if(inp.value && selWord) moveInWord(selWord,1,inp);
+    refreshXWState();
     updateProgress();
   });
   g.addEventListener('keydown',function(e){
@@ -478,6 +495,7 @@ function buildXW(){
     if(e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); moveInWord(selWord,1,inp); }
     if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); moveInWord(selWord,-1,inp); }
   });
+  buildWordBank();
   selectWord(2,'A',false);
 }
 function wordBy(num,dir){ return XW.find(function(w){return w.num===num&&w.dir===dir;}); }
@@ -511,24 +529,120 @@ $('xw-check').addEventListener('click',function(){
   });
   $('xw-score').textContent=ok+' / 151 letters correct'+(filled<151?' ('+filled+' filled)':'')+'.';
   $('xw-score').className='score'+(ok===151?' ok':'');
+  refreshXWState();
   updateProgress();
 });
 $('xw-hint').addEventListener('click',function(){
   if(!selWord) return;
   for(var i=0;i<selWord.cells.length;i++){
     var el=XWCELLS[selWord.cells[i][0]+','+selWord.cells[i][1]];
-    if(!el.value || el.value.toUpperCase()!==el.dataset.sol){ el.value=el.dataset.sol; el.classList.remove('wrong'); saveAll(); updateProgress(); return; }
+    if(!el.value || el.value.toUpperCase()!==el.dataset.sol){ el.value=el.dataset.sol; el.classList.remove('wrong'); el.classList.add('given'); saveAll(); refreshXWState(); updateProgress(); return; }
   }
 });
 $('xw-reveal').addEventListener('click',function(){
   if(!selWord) return;
-  selWord.cells.forEach(function(cc){ var el=XWCELLS[cc[0]+','+cc[1]]; el.value=el.dataset.sol; el.classList.remove('wrong'); });
-  saveAll(); updateProgress();
+  selWord.cells.forEach(function(cc){ var el=XWCELLS[cc[0]+','+cc[1]]; el.value=el.dataset.sol; el.classList.remove('wrong'); el.classList.add('given'); });
+  saveAll(); refreshXWState(); updateProgress();
 });
 $('xw-clear').addEventListener('click',function(){
   if(!selWord) return;
-  selWord.cells.forEach(function(cc){ var el=XWCELLS[cc[0]+','+cc[1]]; el.value=''; el.classList.remove('correct','wrong'); });
-  saveAll(); updateProgress();
+  selWord.cells.forEach(function(cc){ var el=XWCELLS[cc[0]+','+cc[1]]; el.value=''; el.classList.remove('correct','wrong','given'); });
+  saveAll(); refreshXWState(); updateProgress();
+});
+
+/* ---------- crossword word bank + instant feedback ---------- */
+var XWGLOSS={IMAGE:'影像／形象',REVEAL:'揭露',EXISTENCE:'存在',GOSSIP:'八卦',EDITION:'版本',PAPARAZZI:'狗仔隊',PLURAL:'複數的',USAGE:'用法',DIGITAL:'數位的',COMBINATION:'組合',PHOTOSHOP:'修圖',WIDESPREAD:'普遍的',FEATURE:'特色',CHASE:'追逐',CONSTANTLY:'不斷地',RELEASE:'發布／釋放',GENERAL:'一般的',SOFTWARE:'軟體',MODIFY:'修改',STANDARD:'標準',DERIVE:'源自',BRAND:'品牌',ALTERNATIVE:'替代的／另一種選擇',EPONYM:'以人名命名的詞'};
+var XWBANKORDER=['EPONYM','GOSSIP','DIGITAL','DERIVE','BRAND','WIDESPREAD','REVEAL','SOFTWARE','PLURAL','CHASE','EDITION','MODIFY','IMAGE','ALTERNATIVE','USAGE','FEATURE','PAPARAZZI','GENERAL','COMBINATION','RELEASE','CONSTANTLY','STANDARD','EXISTENCE','PHOTOSHOP'];
+var XWCHIPS={};
+function buildWordBank(){
+  var bank=$('xw-bank'); if(!bank) return;
+  XWBANKORDER.forEach(function(word){
+    var b=document.createElement('button');
+    b.type='button'; b.className='xw-chip'; b.dataset.word=word;
+    b.innerHTML='<b>'+word.toLowerCase()+'</b> <span class="gl">'+esc(XWGLOSS[word]||'')+' ('+word.length+')</span>';
+    b.addEventListener('click',function(){ bankTap(word); });
+    bank.appendChild(b);
+    XWCHIPS[word]=b;
+  });
+}
+function xwMsg(t){ var m=$('xw-bank-msg'); if(m) m.textContent=t||''; }
+function wordFilled(w){ return w.cells.every(function(cc){ return !!XWCELLS[cc[0]+','+cc[1]].value; }); }
+function wordCorrect(w){ return w.cells.every(function(cc){ var el=XWCELLS[cc[0]+','+cc[1]]; return el.value && el.value.toUpperCase()===el.dataset.sol; }); }
+function bankTap(word){
+  if(!selWord){ xwMsg('先點選格子裡的一個單字（或點提示），再點單字銀行裡的單字喔！'); return; }
+  if(wordCorrect(selWord)){
+    xwMsg('你選的單字已經答對了！幫你跳到下一個還沒完成的單字。');
+    var nx=XW.find(function(w){ return !wordCorrect(w); });
+    if(nx) selectWord(nx.num,nx.dir,false);
+    return;
+  }
+  if(word.length!==selWord.word.length){
+    xwMsg('「'+word.toLowerCase()+'」有 '+word.length+' 個字母，你選的單字需要 '+selWord.word.length+' 個字母，長度不合。換一個試試！');
+    return;
+  }
+  var target=selWord;
+  target.cells.forEach(function(cc,i){
+    var el=XWCELLS[cc[0]+','+cc[1]];
+    el.value=word[i]; el.classList.remove('given');
+  });
+  saveAll(); refreshXWState(); updateProgress();
+  if(wordCorrect(target)){
+    xwMsg('答對了！「'+word.toLowerCase()+'」完成 ✓');
+    var next=XW.find(function(w){ return !wordCorrect(w); });
+    if(next) selectWord(next.num,next.dir,false);
+  } else {
+    xwMsg('填好了，不過有幾個字母不對（紅色的）。再想想，或換一個單字！');
+  }
+}
+var LSXWGIVEN='l9-handout-xw-given', lastGivenSaved='';
+function saveGiven(){
+  var keys=Object.keys(XWCELLS).filter(function(k){ return XWCELLS[k].classList.contains('given'); }).sort();
+  var s=JSON.stringify(keys);
+  if(s===lastGivenSaved) return;
+  lastGivenSaved=s;
+  try{localStorage.setItem(LSXWGIVEN,s);}catch(e){}
+}
+function restoreGiven(){
+  var keys=[]; try{keys=JSON.parse(localStorage.getItem(LSXWGIVEN)||'[]');}catch(e){}
+  keys.forEach(function(k){ var el=XWCELLS[k]; if(el&&el.value) el.classList.add('given'); });
+  lastGivenSaved=JSON.stringify(Object.keys(XWCELLS).filter(function(k){ return XWCELLS[k].classList.contains('given'); }).sort());
+}
+function refreshXWState(){
+  var doneWords=0;
+  XW.forEach(function(w){
+    var correct=wordCorrect(w);
+    if(correct) doneWords++;
+    if(wordFilled(w)){
+      w.cells.forEach(function(cc){
+        var el=XWCELLS[cc[0]+','+cc[1]];
+        var ok=el.value.toUpperCase()===el.dataset.sol;
+        el.classList.toggle('correct',ok);
+        el.classList.toggle('wrong',!ok);
+      });
+    }
+    var chip=XWCHIPS[w.word]; if(chip) chip.classList.toggle('done',correct);
+    document.querySelectorAll('.clues li').forEach(function(li){
+      if(+li.dataset.num===w.num && li.dataset.dir===w.dir) li.classList.toggle('done',correct);
+    });
+  });
+  var p=$('xw-progress');
+  if(p){
+    var note='';
+    if(doneWords===24) note=' 🎉 全部完成！你完成了所有 24 個單字，太棒了！';
+    else if(doneWords>=12) note=' 完成一半以上了，繼續加油！';
+    else if(doneWords>=1) note=' 很好的開始，繼續！';
+    p.textContent='已完成 '+doneWords+' / 24 個單字'+note;
+    p.className='score'+(doneWords===24?' ok':'');
+  }
+  saveGiven();
+}
+$('xw-first').addEventListener('click',function(){
+  XW.forEach(function(w){
+    var el=XWCELLS[w.row+','+w.col];
+    if(el && el.value.toUpperCase()!==el.dataset.sol){ el.value=el.dataset.sol; el.classList.add('given'); el.classList.remove('wrong'); }
+  });
+  xwMsg('每個字的第一個字母都給你了（藍色的）。從這些字母開始想想看！');
+  saveAll(); refreshXWState(); updateProgress();
 });
 
 /* ---------- decode ---------- */
@@ -1023,6 +1137,8 @@ renderSections();
 renderPatterns();
 initP4();
 restoreAll();
+restoreGiven();
+refreshXWState();
 restoreFreeChecks();
 syncDecode();
 initFirebaseTracking();
