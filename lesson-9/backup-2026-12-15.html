@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 9 The Story behind Eponyms — Interactive Handout</title>
+<style>
+:root{--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bg:#f8fafc;--card:#fff;--acc:#2563eb;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2;--hl:#dbeafe}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header.hero{background:#1e3a5f;color:#fff;padding:28px 16px 20px}
+header.hero .wrap{max-width:960px;margin:0 auto}
+header.hero h1{margin:0 0 4px;font-size:26px;line-height:1.3}
+header.hero p{margin:4px 0;opacity:.9}
+.idrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.idrow label{font-size:14px}
+.idrow input{padding:8px 10px;border-radius:8px;border:1px solid #94a3b8;font-size:15px;width:150px;color:var(--ink)}
+nav.sticky{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);padding:8px 10px;display:flex;gap:6px;overflow-x:auto}
+nav.sticky a{white-space:nowrap;text-decoration:none;color:var(--acc);font-weight:600;font-size:14px;padding:6px 10px;border-radius:999px}
+nav.sticky a:hover{background:var(--hl)}
+.progress{max-width:960px;margin:12px auto 0;padding:0 16px}
+.progress .bar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.progress .fill{height:100%;background:var(--acc);width:0%;transition:width .3s}
+.progress .lbl{font-size:13px;color:var(--mut);margin-top:4px}
+main{max-width:960px;margin:0 auto;padding:8px 16px 60px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+h2{margin:0 0 4px;font-size:21px}
+h3{margin:22px 0 6px;font-size:17px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+.btn{display:inline-block;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:9px 16px;font-size:15px;cursor:pointer;margin:4px 6px 4px 0;min-height:44px}
+.btn.ghost{background:#fff;color:var(--acc)}
+.btn.warn{background:#fff;color:#b45309;border-color:#d97706}
+.btn:disabled{opacity:.5;cursor:default}
+input[type=text]{padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+input[type=text].correct,textarea.correct{border-color:var(--ok);background:var(--okbg)}
+input[type=text].wrong,textarea.wrong{border-color:var(--bad);background:var(--badbg)}
+textarea{width:100%;min-height:90px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;font-family:inherit}
+.score{font-weight:700;margin:8px 0}
+.score.ok{color:var(--ok)}
+.model{display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px 12px;margin:8px 0}
+.model.show{display:block}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--acc);background:#eff6ff;color:var(--acc);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer}
+.chip:hover{background:var(--hl)}
+.chip.used{opacity:.45}
+.ex{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px}
+.ex .q{font-weight:600}
+.ex input[type=text]{width:170px;max-width:100%;margin:2px}
+.ex input[type=text].wide{width:260px}
+.blank{display:inline-block;min-width:120px}
+.mc label{display:block;padding:6px 8px;border-radius:8px;cursor:pointer}
+.mc label:hover{background:#f1f5f9}
+.mc label.correct{background:var(--okbg)}
+.mc label.wrong{background:var(--badbg)}
+/* crossword */
+.xw-wrap{display:flex;flex-wrap:wrap;gap:20px}
+.xw-grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));width:100%;max-width:560px;border:2px solid #334155;background:#334155;gap:1px}
+.xw-cell{position:relative;aspect-ratio:1;background:#fff}
+.xw-cell.block{background:#334155}
+.xw-cell input{width:100%;height:100%;border:0;text-align:center;font-size:clamp(11px,2.6vw,18px);font-weight:700;text-transform:uppercase;padding:0;background:transparent}
+.xw-cell input:focus{outline:2px solid var(--acc);outline-offset:-2px}
+.xw-cell .num{position:absolute;top:0;left:2px;font-size:8px;line-height:1;color:#475569;pointer-events:none}
+.xw-cell.sel{background:#bfdbfe}
+.xw-cell.selword{background:var(--hl)}
+.xw-cell input.correct{background:var(--okbg)}
+.xw-cell input.wrong{background:var(--badbg)}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-width:280px}
+@media(max-width:640px){.clues{grid-template-columns:1fr}}
+.clues h4{margin:0 0 6px}
+.clues ol{margin:0;padding-left:22px}
+.clues li{cursor:pointer;padding:3px 6px;border-radius:6px;font-size:14px}
+.clues li:hover{background:#f1f5f9}
+.clues li.sel{background:var(--hl);font-weight:700}
+.clues li.done{color:var(--ok)}
+.clues li.done::after{content:" \2713";font-weight:700}
+.xw-cell input.given{color:var(--acc)}
+.xw-bank-title{margin:14px 0 4px;font-size:15px}
+.xw-chip{border:1px solid var(--acc);background:#eff6ff;color:var(--ink);border-radius:999px;padding:7px 13px;font-size:15px;cursor:pointer;font-family:inherit}
+.xw-chip b{color:var(--acc)}
+.xw-chip .gl{color:var(--mut);font-size:13px}
+.xw-chip:hover{background:var(--hl)}
+.xw-chip.done{opacity:.45;text-decoration:line-through}
+.xw-msg{color:#b45309;font-weight:700;min-height:1.4em;margin:4px 0}
+#xw-progress{font-size:17px}
+/* decode */
+.code-table{display:grid;grid-template-columns:repeat(13,1fr);gap:6px;max-width:720px}
+.code-cell{text-align:center}
+.code-cell .ltr{font-weight:700;font-size:15px}
+.code-cell input{width:100%;text-align:center;text-transform:uppercase;font-weight:700}
+.code-cell input.given{background:#e0e7ff}
+.code-cell input.correct{background:var(--okbg)}
+.code-cell input.wrong{background:var(--badbg)}
+.msg-row{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0;align-items:flex-end}
+.msg-cell{width:30px;text-align:center}
+.msg-cell input{width:30px;height:34px;text-align:center;font-weight:700;font-size:16px;text-transform:uppercase;padding:0}
+.msg-cell input.correct{background:var(--okbg)}
+.msg-cell input.wrong{background:var(--badbg)}
+.msg-cell .n{font-size:9px;color:var(--mut);display:block}
+.msg-cell .p{font-size:18px;line-height:34px}
+.msg-space{width:14px}
+.decoded{display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px;margin:10px 0;font-size:17px}
+.decoded.show{display:block}
+/* patterns */
+details.pat{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+details.pat summary{cursor:pointer;font-size:17px;font-weight:700}
+details.pat summary .zh{color:var(--mut);font-weight:400;font-size:14px}
+.pat .struct{background:#eff6ff;border-radius:8px;padding:10px 12px;margin:10px 0}
+.pat ul{margin:6px 0}
+.selfmark{margin-top:6px}
+.selfmark .btn{padding:6px 12px;min-height:36px;font-size:14px}
+.selfmark .got{border-color:var(--ok);color:var(--ok);background:#fff}
+.selfmark .rev{border-color:#b45309;color:#b45309;background:#fff}
+.selfmark .got.on{background:var(--okbg)}
+.selfmark .rev.on{background:#fef3c7}
+.checklist{list-style:none;padding:0}
+.checklist li{padding:6px 8px;border-radius:8px}
+.checklist li.done{background:var(--okbg)}
+.checklist li.done::before{content:"\2713  ";color:var(--ok);font-weight:700}
+.hidden{display:none}
+.selfmark .got.on{background:var(--ok);color:#fff;border-color:var(--ok);font-weight:700}
+.selfmark .rev.on{background:#b45309;color:#fff;border-color:#b45309;font-weight:700}
+.selfmark .got.suggested{outline:3px dashed var(--ok);outline-offset:2px}
+.selfmark .status{font-weight:700;margin-left:8px;font-size:14px}
+.selfmark .status.got{color:var(--ok)}
+.selfmark .status.rev{color:#b45309}
+.selfmark .status.sug{color:var(--ok)}
+.free-item.self-got{border-color:var(--ok);background:#f0fdf4}
+.free-item.self-rev{border-color:#d97706;background:#fffbeb}
+textarea.almost{border-color:#d97706;background:#fffbeb}
+.check-result{margin:10px 0}
+.check-result ul{margin:6px 0;padding-left:4px;list-style:none}
+.check-result li{padding:2px 0}
+.check-result li.found{color:var(--ok)}
+.check-result li.missing{color:var(--bad)}
+.verdict{font-weight:700;padding:8px 10px;border-radius:8px}
+.verdict.correct{background:var(--okbg);color:var(--ok)}
+.verdict.almost{background:#fef3c7;color:#92400e}
+.verdict.wrong{background:var(--badbg);color:var(--bad)}
+.authbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.authbar .btn{margin:0}
+.authbar .who{font-weight:700}
+.syncnote{font-size:13px;opacity:.85}
+table.dash{border-collapse:collapse;width:100%;font-size:14px}
+table.dash th,table.dash td{border:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+table.dash th{background:#f1f5f9}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>Lesson 9 &mdash; The Story behind Eponyms</h1>
+<p>Language Arts Pack &middot; Interactive Handout &middot; 讀習本數位互動版</p>
+<p>Work through the parts in order. Your answers are saved on this device, so you can come back later. Sign in with Google and your teacher can see your progress.</p>
+<div class="idrow">
+<label>Class <input type="text" id="f-class" data-persist placeholder="Class"></label>
+<label>No. <input type="text" id="f-no" data-persist placeholder="No."></label>
+<label>Name <input type="text" id="f-name" data-persist placeholder="Name"></label>
+</div>
+</div>
+<div class="authbar">
+<button class="btn" id="auth-btn" type="button">Sign in with Google</button>
+<span class="who hidden" id="auth-user"></span>
+<button class="btn ghost hidden" id="auth-out" type="button">Sign out</button>
+<span class="syncnote" id="sync-note">Not signed in &mdash; your answers are saved on this device only.</span>
+</div>
+</div></header>
+<nav class="sticky">
+<a href="#p1">Part 1 Crossword</a><a href="#p1b">Part 1B Decode</a><a href="#p2">Part 2 Vocabulary</a><a href="#p3">Part 3 Patterns</a><a href="#p4">Part 4 Translation</a>
+</nav>
+<div class="progress"><div class="bar"><div class="fill" id="prog-fill"></div></div><div class="lbl" id="prog-lbl">Progress: 0%</div></div>
+<main>
+<section class="card" id="p1">
+<h2>Part 1 &middot; Crossword Puzzle</h2>
+<p class="sub">Read each clue and write the target word from Lesson 9 (base form). Click a clue or a square to choose a word, then type &mdash; or tap a word in the <b>word bank</b> below and it fills in for you. When a word is complete, it is checked right away: green = correct, red letters = try again. The number in brackets shows how many letters the word has.</p>
+<p class="score" id="xw-progress">已完成 0 / 24 個單字</p>
+<h4 class="xw-bank-title">Word bank 單字銀行 &mdash; 先點選格子裡的一個單字，再點這裡的單字</h4>
+<div class="bank" id="xw-bank"></div>
+<p class="xw-msg" id="xw-bank-msg" aria-live="polite"></p>
+<div class="xw-wrap">
+<div>
+<div class="xw-grid" id="xw-grid"></div>
+<div style="margin-top:10px">
+<button class="btn" id="xw-check" type="button">Check</button>
+<button class="btn ghost" id="xw-hint" type="button">Hint (one letter)</button>
+<button class="btn ghost" id="xw-reveal" type="button">Reveal word</button>
+<button class="btn warn" id="xw-clear" type="button">Clear word</button>
+<button class="btn ghost" id="xw-first" type="button">給我每個字的第一個字母</button>
+</div>
+<p class="score" id="xw-score"></p>
+</div>
+<div class="clues">
+<div><h4>ACROSS</h4><ol id="clues-a"></ol></div>
+<div><h4>DOWN</h4><ol id="clues-d"></ol></div>
+</div>
+</div>
+</section>
+
+<section class="card" id="p1b">
+<h2>Part 1B &middot; Decode the Message</h2>
+<p class="sub">Each letter in the message has been replaced by a number. Three letters (<b>T</b>, <b>H</b>, <b>W</b>) are given. Type a letter for a number and it fills in everywhere that number appears. Use the words and phrases from Lesson 9 to figure out the rest.</p>
+<h3>Code table</h3>
+<div class="code-table" id="code-table"></div>
+<h3>Message</h3>
+<div id="msg-rows"></div>
+<div>
+<button class="btn" id="dc-check" type="button">Check</button>
+<button class="btn ghost" id="dc-hint" type="button">Hint (one letter)</button>
+<button class="btn ghost" id="dc-show" type="button">Show decoded message</button>
+<button class="btn warn" id="dc-clear" type="button">Clear</button>
+</div>
+<p class="score" id="dc-score"></p>
+<div class="decoded" id="dc-decoded"></div>
+</section>
+
+<section class="card" id="p2">
+<h2>Part 2 &middot; Vocabulary &amp; Collocations</h2>
+<p class="sub">Tap a word in a word bank to put it into the blank you are working on (or just type). Then press <b>Check</b> in each part. Green = correct, red = try again.</p>
+<div id="ex-sections"></div>
+</section>
+
+<section class="card" id="p3">
+<h2>Part 3 &middot; Sentence Patterns</h2>
+<p class="sub">Read each pattern, then do the practice. Fill-in blanks are checked automatically. For rewrites and translations, press <b>Check my answer</b> to see which key points you included, compare with the model answer, then mark yourself: <b>I got it</b> or <b>Review later</b>.</p>
+<div id="pat-sections"></div>
+</section>
+
+<section class="card" id="p4">
+<h2>Part 4 &middot; GEPT Intermediate Translation</h2>
+<p class="sub">Translate the following Chinese passage into English. Try to use the words, phrases, and sentence patterns from this lesson.</p>
+<blockquote style="background:#f8fafc;border-left:4px solid var(--acc);margin:0 0 12px;padding:12px 14px">你知道「cardigan（開襟毛衣）」這個字背後的故事嗎？據說它源自一位英國軍官的名字。一開始，它只是士兵們用來保暖的衣服。隨著時間過去，這個字有了新的意義，現在被用來指任何前面有扣子的毛衣。無論一個字從哪裡來，它背後都可能有一個有趣的故事。</blockquote>
+<div class="ex free-item" id="free-p4">
+<textarea id="p4-text" data-persist placeholder="Type your translation here..."></textarea>
+<div>
+<button class="btn" id="p4-check" type="button">Check my answer</button>
+<button class="btn ghost" id="p4-model-btn" type="button">Show model translation</button>
+</div>
+<div class="model" id="p4-model"></div>
+<div class="check-result" id="p4-check-result"></div>
+<div class="selfmark" id="p4-selfmark">
+<button type="button" class="btn got" id="p4-got">\u2713 I got it</button>
+<button type="button" class="btn rev" id="p4-rev">\u2717 Review later</button>
+<span class="status" id="p4-self-status"></span>
+</div>
+</div>
+<h3>Did you use these?</h3>
+<ul class="checklist" id="p4-checklist"></ul>
+</section>
+<section class="card hidden" id="teacher-dash">
+<h2>Teacher dashboard &mdash; student progress</h2>
+<p class="sub">Only you (the teacher) can see this. Students see only their own progress. Progress syncs when a student is signed in with Google.</p>
+<p><button class="btn" id="td-refresh" type="button">Refresh</button> <button class="btn ghost" id="td-csv" type="button">Export CSV</button></p>
+<p id="td-status">Loading&hellip;</p>
+<div style="overflow-x:auto"><table class="dash" id="td-table"></table></div>
+</section>
+</main>
+<footer>Lesson 9 &middot; The Story behind Eponyms &middot; Interactive handout &middot; Answers are saved on this device. Sign in with Google to share your progress with your teacher.</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+var XW = [{"num": 1, "dir": "D", "word": "IMAGE", "row": 0, "col": 6, "clue": "n. a picture; also the way the public sees someone (5)"}, {"num": 2, "dir": "A", "word": "REVEAL", "row": 0, "col": 10, "clue": "v. to make a secret known (6)"}, {"num": 3, "dir": "D", "word": "EXISTENCE", "row": 0, "col": 13, "clue": "n. the state of being real (come into ___) (9)"}, {"num": 4, "dir": "D", "word": "GOSSIP", "row": 1, "col": 1, "clue": "n. talk about other people's private lives (6)"}, {"num": 5, "dir": "D", "word": "EDITION", "row": 1, "col": 3, "clue": "n. one version of a product, as in a limited ___ (7)"}, {"num": 6, "dir": "A", "word": "PAPARAZZI", "row": 2, "col": 5, "clue": "n. photographers who chase famous people (9)"}, {"num": 7, "dir": "D", "word": "PLURAL", "row": 3, "col": 15, "clue": "adj. more than one, as in \u201cmice\u201d (6)"}, {"num": 8, "dir": "D", "word": "USAGE", "row": 3, "col": 17, "clue": "n. the way a word is used (5)"}, {"num": 9, "dir": "A", "word": "DIGITAL", "row": 4, "col": 9, "clue": "adj. using computer technology (the ___ age) (7)"}, {"num": 10, "dir": "D", "word": "COMBINATION", "row": 5, "col": 5, "clue": "n. two or more things mixed together (11)"}, {"num": 11, "dir": "A", "word": "PHOTOSHOP", "row": 6, "col": 1, "clue": "v. to change a photo on a computer (9)"}, {"num": 12, "dir": "D", "word": "WIDESPREAD", "row": 7, "col": 0, "clue": "adj. found or happening in many places (10)"}, {"num": 13, "dir": "D", "word": "FEATURE", "row": 7, "col": 10, "clue": "v. to include something as an important part (7)"}, {"num": 14, "dir": "A", "word": "CHASE", "row": 7, "col": 13, "clue": "v. to run after someone to catch them (5)"}, {"num": 15, "dir": "D", "word": "CONSTANTLY", "row": 8, "col": 2, "clue": "adv. all the time (10)"}, {"num": 16, "dir": "A", "word": "RELEASE", "row": 8, "col": 7, "clue": "v. to make a movie or album available to the public (7)"}, {"num": 17, "dir": "D", "word": "GENERAL", "row": 9, "col": 14, "clue": "adj. true for most people or things; not detailed (7)"}, {"num": 18, "dir": "A", "word": "SOFTWARE", "row": 10, "col": 7, "clue": "n. programs used by a computer (8)"}, {"num": 19, "dir": "D", "word": "MODIFY", "row": 11, "col": 17, "clue": "v. to change something slightly (6)"}, {"num": 20, "dir": "A", "word": "STANDARD", "row": 12, "col": 4, "clue": "n. a level of quality (up to ___) (8)"}, {"num": 21, "dir": "D", "word": "DERIVE", "row": 12, "col": 8, "clue": "v. to come or develop from something (be ___d from) (6)"}, {"num": 22, "dir": "A", "word": "BRAND", "row": 13, "col": 13, "clue": "n. the name of a product made by a company (5)"}, {"num": 23, "dir": "A", "word": "ALTERNATIVE", "row": 15, "col": 0, "clue": "n. another choice (11)"}, {"num": 24, "dir": "A", "word": "EPONYM", "row": 17, "col": 8, "clue": "n. a word that comes from a person's name (6)"}];
+var DECODE_ROWS = [[{"t": "n", "n": 1}, {"t": "n", "n": 25}, {"t": "n", "n": 22}, {"t": "n", "n": 15}, {"t": "s"}, {"t": "g", "l": "W", "n": 6}, {"t": "n", "n": 12}, {"t": "n", "n": 21}, {"t": "n", "n": 14}, {"t": "n", "n": 17}, {"t": "s"}, {"t": "n", "n": 17}, {"t": "g", "l": "T", "n": 2}, {"t": "n", "n": 25}, {"t": "n", "n": 21}, {"t": "g", "l": "T", "n": 2}, {"t": "s"}, {"t": "n", "n": 12}, {"t": "n", "n": 11}, {"t": "g", "l": "T", "n": 2}, {"t": "s"}, {"t": "n", "n": 25}, {"t": "n", "n": 17}, {"t": "s"}, {"t": "n", "n": 22}, {"t": "n", "n": 25}, {"t": "n", "n": 1}, {"t": "n", "n": 26}, {"t": "n", "n": 17}, {"t": "p", "c": "."}], [{"t": "n", "n": 12}, {"t": "n", "n": 10}, {"t": "n", "n": 26}, {"t": "n", "n": 21}, {"t": "s"}, {"t": "g", "l": "T", "n": 2}, {"t": "n", "n": 20}, {"t": "n", "n": 1}, {"t": "n", "n": 26}, {"t": "p", "c": ","}, {"t": "s"}, {"t": "g", "l": "T", "n": 2}, {"t": "g", "l": "H", "n": 16}, {"t": "n", "n": 26}, {"t": "n", "n": 15}, {"t": "s"}, {"t": "g", "l": "T", "n": 2}, {"t": "n", "n": 25}, {"t": "n", "n": 24}, {"t": "n", "n": 26}, {"t": "s"}, {"t": "n", "n": 12}, {"t": "n", "n": 22}, {"t": "s"}, {"t": "n", "n": 22}, {"t": "n", "n": 26}, {"t": "g", "l": "W", "n": 6}], [{"t": "n", "n": 1}, {"t": "n", "n": 26}, {"t": "n", "n": 25}, {"t": "n", "n": 22}, {"t": "n", "n": 20}, {"t": "n", "n": 22}, {"t": "n", "n": 4}, {"t": "n", "n": 17}, {"t": "p", "c": "."}, {"t": "s"}, {"t": "n", "n": 25}, {"t": "n", "n": 17}, {"t": "s"}, {"t": "n", "n": 15}, {"t": "n", "n": 12}, {"t": "n", "n": 11}, {"t": "s"}, {"t": "n", "n": 18}, {"t": "n", "n": 25}, {"t": "n", "n": 22}, {"t": "s"}, {"t": "n", "n": 17}, {"t": "n", "n": 26}, {"t": "n", "n": 26}, {"t": "p", "c": ","}, {"t": "s"}, {"t": "n", "n": 22}, {"t": "n", "n": 12}], [{"t": "n", "n": 1}, {"t": "n", "n": 25}, {"t": "g", "l": "T", "n": 2}, {"t": "g", "l": "T", "n": 2}, {"t": "n", "n": 26}, {"t": "n", "n": 21}, {"t": "s"}, {"t": "g", "l": "W", "n": 6}, {"t": "g", "l": "H", "n": 16}, {"t": "n", "n": 26}, {"t": "n", "n": 21}, {"t": "n", "n": 26}, {"t": "s"}, {"t": "n", "n": 25}, {"t": "s"}, {"t": "g", "l": "W", "n": 6}, {"t": "n", "n": 12}, {"t": "n", "n": 21}, {"t": "n", "n": 14}, {"t": "s"}, {"t": "n", "n": 18}, {"t": "n", "n": 12}, {"t": "n", "n": 1}, {"t": "n", "n": 26}, {"t": "n", "n": 17}, {"t": "s"}, {"t": "n", "n": 9}, {"t": "n", "n": 21}, {"t": "n", "n": 12}, {"t": "n", "n": 1}, {"t": "p", "c": ","}], [{"t": "g", "l": "T", "n": 2}, {"t": "g", "l": "H", "n": 16}, {"t": "n", "n": 26}, {"t": "n", "n": 21}, {"t": "n", "n": 26}, {"t": "s"}, {"t": "n", "n": 20}, {"t": "n", "n": 17}, {"t": "s"}, {"t": "n", "n": 25}, {"t": "n", "n": 23}, {"t": "g", "l": "W", "n": 6}, {"t": "n", "n": 25}, {"t": "n", "n": 15}, {"t": "n", "n": 17}, {"t": "s"}, {"t": "n", "n": 25}, {"t": "s"}, {"t": "n", "n": 17}, {"t": "g", "l": "T", "n": 2}, {"t": "n", "n": 12}, {"t": "n", "n": 21}, {"t": "n", "n": 15}, {"t": "s"}, {"t": "n", "n": 8}, {"t": "n", "n": 26}, {"t": "g", "l": "H", "n": 16}, {"t": "n", "n": 20}, {"t": "n", "n": 22}, {"t": "n", "n": 14}], [{"t": "n", "n": 20}, {"t": "g", "l": "T", "n": 2}, {"t": "p", "c": "."}]];
+var DECODE_SOL = {"1": "M", "2": "T", "4": "G", "6": "W", "8": "B", "9": "F", "10": "V", "11": "U", "12": "O", "14": "D", "15": "Y", "16": "H", "17": "S", "18": "C", "20": "I", "21": "R", "22": "N", "23": "L", "24": "K", "25": "A", "26": "E"};
+var DECODE_TEXT = "MANY WORDS START OUT AS NAMES. OVER TIME, THEY TAKE ON NEW MEANINGS. AS YOU CAN SEE, NO MATTER WHERE A WORD COMES FROM, THERE IS ALWAYS A STORY BEHIND IT.";
+var EX = {"A1": {"title": "A. Sentence Completion \u2014 Set 1", "bank": ["brand", "chase", "edit", "eponym", "feature", "gossip", "image", "plural", "release", "reveal", "software", "widespread"], "note": "Fill in each blank with a word from the word bank. Change the form if necessary (tense, plural, etc.). Two words in the bank will NOT be used.", "items": [{"prompt": "The photographers ___ the actress's car all the way to the airport.", "ans": ["chased"]}, {"prompt": "Nike and Adidas are two of the most famous sports ___ in the world.", "ans": ["brands"]}, {"prompt": "It took me three hours to ___ this five-minute video for my YouTube channel.", "ans": ["edit"]}, {"prompt": "The new superhero movie ___ a cast of talented young actors.", "ans": ["features"]}, {"prompt": "My aunt loves reading magazines full of juicy celebrity ___.", "ans": ["gossip"]}, {"prompt": "After the scandal, the singer worked hard to improve her public ___.", "ans": ["image"]}, {"prompt": "The band will ___ its new album next Friday.", "ans": ["release"]}, {"prompt": "The magician refused to ___ the secret behind his trick.", "ans": ["reveal"]}, {"prompt": "You need special ___ to open this type of file.", "ans": ["software"]}, {"prompt": "Smartphone use is now ___ even among elementary school students.", "ans": ["widespread"]}]}, "A2": {"title": "A. Sentence Completion \u2014 Set 2", "bank": ["alternative", "combine", "constant", "derive", "digital", "existence", "existing", "general", "modify", "paparazzi", "standard", "usage"], "note": "Fill in each blank with a word from the word bank. Change the form if necessary. Two words in the bank will NOT be used.", "items": [{"prompt": "The word \u201cboycott\u201d is ___ from the name of a land agent in Ireland.", "ans": ["derived"]}, {"prompt": "If the main road is closed, is there an ___ route to the station?", "ans": ["alternative"]}, {"prompt": "This new dish ___ Taiwanese and Japanese flavors.", "ans": ["combines"]}, {"prompt": "The ___ noise from the construction site gave me a headache.", "ans": ["constant"]}, {"prompt": "In the ___ age, most people read the news on their phones.", "ans": ["digital"]}, {"prompt": "After users complained, the designers decided to ___ the app's design.", "ans": ["modify"]}, {"prompt": "Your essay is not up to ___; please rewrite it.", "ans": ["standard"]}, {"prompt": "The ___ of \u201cphotoshop\u201d as a verb is now very common.", "ans": ["usage"]}, {"prompt": "Smartphones as we know them have been in ___ for only about twenty years.", "ans": ["existence"]}, {"prompt": "Instead of building a new stadium, the city decided to repair the ___ one.", "ans": ["existing"]}]}, "B": {"title": "B. Word Family", "bank": null, "note": "Write the correct form of the word in parentheses.", "items": [{"prompt": "(derive) Adding \u201c-er\u201d to \u201cteach\u201d to make \u201cteacher\u201d is an example of ___.", "ans": ["derivation"]}, {"prompt": "(edit) This is a limited ___ of the famous sneakers; only 500 pairs were made.", "ans": ["edition"]}, {"prompt": "(modify) The engineers made a few ___ to the design.", "ans": ["modifications"]}, {"prompt": "(digital) The old family photos were ___ restored by an expert.", "ans": ["digitally"]}, {"prompt": "(combine) The ___ of rice and beans makes a healthy meal.", "ans": ["combination"]}, {"prompt": "(combine) ___ with regular exercise, a good diet can keep you healthy.", "ans": ["combined"]}, {"prompt": "(constant) Celebrities are ___ followed by the paparazzi.", "ans": ["constantly"]}, {"prompt": "(exist) Dinosaurs died out long before humans came into ___.", "ans": ["existence"]}, {"prompt": "(exist) The ___ rules are too old; we need new ones.", "ans": ["existing"]}, {"prompt": "(use) The ___ of the word \u201cgossip\u201d has changed over time.", "ans": ["usage"]}, {"prompt": "(general) In ___, teenagers spend more time online than adults do.", "ans": ["general"]}, {"prompt": "(face) Babies can recognize their mothers' ___ features.", "ans": ["facial"]}]}, "C": {"title": "C. Collocations", "bank": null, "note": "Complete each sentence with ONE word per blank.", "items": [{"prompt": "___ general, people remember stories better than facts.", "ans": ["in"]}, {"prompt": "The word \u201csandwich\u201d is derived ___ the name of an English earl.", "ans": ["from"]}, {"prompt": "Some photographers sell ___ gossip about celebrities to magazines.", "ans": ["juicy"]}, {"prompt": "These ___-edition sneakers sold out in five minutes.", "ans": ["limited"]}, {"prompt": "Because of the rain, we had to make a few ___ to our plan.", "ans": ["modifications"]}, {"prompt": "___ the digital age, information spreads faster than ever.", "ans": ["in"]}, {"prompt": "Hard work combined ___ good luck helped him succeed.", "ans": ["with"]}, {"prompt": "The food at that restaurant is not ___ to standard.", "ans": ["up"]}, {"prompt": "Instead of seeing a doctor, some people try alternative ___, such as herbal tea.", "ans": ["medicine"]}, {"prompt": "The word \u201cselfie\u201d came ___ existence in the early 2000s.", "ans": ["into"]}, {"prompt": "Social media plays an important ___ in how new words spread.", "ans": ["role"]}, {"prompt": "The company's name became a verb. ___ this case, a brand name turned into an everyday word.", "ans": ["in"]}, {"prompt": "___ time, the meaning of \u201cnice\u201d changed from \u201cfoolish\u201d to \u201ckind.\u201d", "ans": ["over"]}, {"prompt": "Do you know the story ___ the word \u201cboycott\u201d?", "ans": ["behind"]}]}, "D": {"title": "D. Idioms and Phrases", "bank": ["as you can see", "have no alternative but to", "in the beginning", "later on", "refer to", "start out as", "take on", "think up"], "note": "Complete each sentence with a phrase from the box. Each phrase is used TWICE. Change the verb form, pronoun, or capitalization if necessary.", "items": [{"prompt": "Photoshop ___ a small program written by two brothers.", "ans": ["started out as"]}, {"prompt": "Over time, the word \u201ccardigan\u201d ___ a new meaning.", "ans": ["took on"]}, {"prompt": "Let's learn the new words now; we'll have a quiz ___.", "ans": ["later on"]}, {"prompt": "___, the club had only three members, but now it has thirty.", "ans": ["in the beginning"]}, {"prompt": "Who ___ the idea of holding a TEDx event at our school?", "ans": ["thought up"]}, {"prompt": "In English, \u201cAchilles' heel\u201d ___ a person's weak point.", "ans": ["refers to"]}, {"prompt": "The bridge was closed, so we ___ take the long way home.", "ans": ["had no alternative but to"]}, {"prompt": "The chart shows the results of our survey. ___, most students prefer online shopping.", "ans": ["as you can see"]}, {"prompt": "Many famous companies ___ tiny businesses in garages.", "ans": ["started out as"]}, {"prompt": "As team leader, you will have to ___ more responsibility.", "ans": ["take on"]}, {"prompt": "___, I didn't like spicy food, but now I love it.", "ans": ["in the beginning"]}, {"prompt": "Mia felt sick in the morning, but ___ in the day she felt much better.", "ans": ["later on"]}, {"prompt": "Last week, the students ___ a funny name for their class pet.", "ans": ["thought up"]}, {"prompt": "When we say \u201cthe paparazzi,\u201d we ___ photographers who chase celebrities.", "ans": ["refer to"]}, {"prompt": "When the typhoon hit, the hikers ___ wait in the cabin until help arrived.", "ans": ["had no alternative but to"]}, {"prompt": "The dictionary now lists \u201cphotoshop\u201d as a verb. ___, a brand name can become an everyday word.", "ans": ["as you can see"]}]}, "E": {"title": "E. Passage Cloze: The Story behind \u201cPhotoshop\u201d", "bank": ["brand", "chase", "combine", "constantly", "digitally", "edit", "existence", "gossip", "image", "modify", "over time", "plural", "refer to", "release", "software", "start out as", "take on", "usage", "widespread"], "note": "Fill in each blank with a word or phrase from the box. Change the form if necessary. Three options will NOT be used."}, "F": {"title": "F. Vocabulary Multiple Choice", "bank": null, "note": "Choose the best answer.", "items": [{"prompt": "The band will ___ its new album next month, and fans can't wait.", "opts": ["reveal", "release", "chase", "modify"], "ans": "B"}, {"prompt": "The singer refused to ___ the name of her new boyfriend to reporters.", "opts": ["release", "combine", "derive", "reveal"], "ans": "D"}, {"prompt": "A group of ___ waited outside the hotel to take photos of the movie star.", "opts": ["paparazzi", "eponyms", "plurals", "editions"], "ans": "A"}, {"prompt": "\u201cBoycott\u201d is an ___, a word that comes from a person's name.", "opts": ["image", "usage", "eponym", "edition"], "ans": "C"}, {"prompt": "\u201cMice\u201d is the ___ form of \u201cmouse.\u201d", "opts": ["digital", "general", "plural", "existing"], "ans": "C"}, {"prompt": "The ___ of the word \u201cselfie\u201d spread quickly on social media.", "opts": ["usage", "gossip", "brand", "feature"], "ans": "A"}, {"prompt": "Many children have the same ___ features as their parents, such as the shape of the nose.", "opts": ["social", "natural", "digital", "facial"], "ans": "D"}, {"prompt": "Today, \u201cAchilles' heel\u201d is used to ___ a person's weak point.", "opts": ["derive", "describe", "release", "chase"], "ans": "B"}, {"prompt": "The museum sells ___-edition postcards that you can't buy anywhere else.", "opts": ["limited", "general", "constant", "existing"], "ans": "A"}, {"prompt": "Wearing masks became ___ in Taiwan during the pandemic.", "opts": ["alternative", "plural", "widespread", "facial"], "ans": "C"}, {"prompt": "Kevin ___ removed the people in the background of the photo with an app.", "opts": ["generally", "digitally", "constantly", "originally"], "ans": "B"}, {"prompt": "The new phone ___ a larger screen and a better camera.", "opts": ["derives", "reveals", "chases", "features"], "ans": "D"}, {"prompt": "The two brothers ___ a simple name for their program: Photoshop.", "opts": ["gave up", "showed up", "grew up", "thought up"], "ans": "D"}]}};
+var E_PASSAGE = ["Some words ", 1, " company names. A good example is Photoshop. In the beginning, it was just a small ", 2, " program created by two brothers, Thomas and John Knoll. Adobe ", 3, " it in 1990, and it quickly became one of the most popular tools for ", 4, " photos.", " As more and more people used it, the word began to ", 5, " a new meaning. Today, to \u201cphotoshop\u201d a picture means to ", 6, " it ", 7, ", even if you use a different app. In this case, a ", 8, " name has become a common verb. This ", 9, " is now so ", 10, " that you can find it in most dictionaries.", " Not everyone is happy about this. Celebrities ", 11, " complain that magazines photoshop their ", 12, " to make them look thinner or younger. Many readers now ", 13, " such photos as \u201cfake.\u201d", " ", 14, ", other brand names have followed the same path. Words like \u201cgoogle\u201d first came into ", 15, " as company names. As you can see, the story of a word often ", 16, " history, technology, and culture."];
+var E_ANS = {"1": ["start out as"], "2": ["software"], "3": ["released"], "4": ["editing"], "5": ["take on"], "6": ["modify", "edit"], "7": ["digitally"], "8": ["brand"], "9": ["usage"], "10": ["widespread"], "11": ["constantly"], "12": ["images"], "13": ["refer to"], "14": ["over time"], "15": ["existence"], "16": ["combines"]};
+var PAT = [{"n": 1, "title": "It is said / believed / reported / rumored that + S + V...", "zh": "\u64da\u8aaa\uff0f\u4e00\u822c\u8a8d\u70ba\uff0f\u64da\u5831\u5c0e\uff0f\u8b20\u50b3\u2026", "structure": "It is said / believed / reported / rumored that + S + V...<br>= People say / believe / report / rumor that + S + V...", "notes": ["Use the dummy subject <b>It</b> with the passive voice \u2014 you do not need to say who said it. The tone is objective; it is often used for legends, news, and rumors.", "<b>said</b> = a legend or common saying; <b>believed</b> = generally believed; <b>reported</b> = news reports; <b>rumored</b> = an unconfirmed rumor.", "Tense: if the report is about something in the past, use <b>It was reported that...</b>"], "examples": ["<b>It is said that</b> Achilles\u2019 only weak spot was his heel.", "<b>It was reported that</b> the paparazzi chased the actress for miles.", "<b>It is rumored that</b> the band will release a new album next month."], "practices": [{"sub": "Practice 1-A \u2014 Rewrite", "note": "Rewrite each sentence using <b>It is / was said / believed / reported / rumored that...</b>", "items": [{"kind": "free", "id": "p1a1", "prompt": "People say that the cardigan was named after a British army officer.", "model": "It is said that the cardigan was named after a British army officer."}, {"kind": "free", "id": "p1a2", "prompt": "Many people believe that the word \u201cboycott\u201d came from a man\u2019s name.", "model": "It is believed that the word \u201cboycott\u201d came from a man\u2019s name."}, {"kind": "free", "id": "p1a3", "prompt": "The newspaper reported that the singer canceled her concert.", "model": "It was reported that the singer canceled her concert."}, {"kind": "free", "id": "p1a4", "prompt": "Students are spreading a rumor that the school will cancel the final exam.", "model": "It is rumored that the school will cancel the final exam."}]}, {"sub": "Practice 1-B \u2014 Fill in the blanks", "note": "Fill in each blank with <b>said, believed, reported,</b> or <b>rumored</b>. Use each word once.", "items": [{"kind": "fill", "id": "p1b5", "prompt": "It is ___ that the new phone will come out in March, but the company hasn\u2019t confirmed it.", "ans": ["rumored"]}, {"kind": "fill", "id": "p1b6", "prompt": "According to the evening news, it was ___ that over 500 people took part in the protest.", "ans": ["reported"]}, {"kind": "fill", "id": "p1b7", "prompt": "Scientists have studied this for years, and it is widely ___ that sleep helps memory.", "ans": ["believed"]}, {"kind": "fill", "id": "p1b8", "prompt": "As the old Greek story goes, it is ___ that Achilles\u2019 mother dipped him into a magic river.", "ans": ["said"]}]}, {"sub": "Practice 1-C \u2014 Translation", "note": "Translate into English.", "items": [{"kind": "free", "id": "p1c9", "prompt": "\u64da\u8aaa\u300c\u4e09\u660e\u6cbb\u300d\u9019\u500b\u5b57\u6e90\u81ea\u4e00\u4f4d\u82f1\u570b\u4f2f\u7235\u7684\u540d\u5b57\u3002", "model": "It is said that the word \u201csandwich\u201d is derived from the name of an English earl."}, {"kind": "free", "id": "p1c10", "prompt": "\u64da\u50b3\u90a3\u4f4d\u6b4c\u624b\u4e0b\u500b\u6708\u8981\u767c\u884c\u65b0\u5c08\u8f2f\u3002", "model": "It is rumored that the singer will release a new album next month."}]}]}, {"n": 2, "title": "No matter + who / what / when / where / how..., S + V...", "zh": "\u7121\u8ad6\u2026", "structure": "No matter + who / what / when / where / how + S + V..., S + V...<br>No matter how + adj. / adv. + S + V..., S + V...", "notes": ["It means \u201cno matter..., ...\u201d (concession). The No matter clause can come first (with a comma) or last.", "After <b>No matter how</b>, use an adjective or adverb right away: <i>No matter how hard he tried...</i> (\u2717 No matter how he tried hard).", "For the future, use the present tense in the No matter clause: <i>No matter what happens, ...</i>"], "examples": ["<b>No matter where</b> the actress goes, the paparazzi follow her.", "<b>No matter how</b> hard he tried, Achilles couldn\u2019t protect his heel.", "<b>No matter what</b> people say, I will keep editing my videos."], "practices": [{"sub": "Practice 2-A \u2014 Fill in the blanks", "note": "Fill in each blank with <b>who, what, when, where,</b> or <b>how</b>.", "items": [{"kind": "fill", "id": "p2a1", "prompt": "No matter ___ famous you are, you can\u2019t hide from the paparazzi forever.", "ans": ["how"]}, {"kind": "fill", "id": "p2a2", "prompt": "No matter ___ you go in Taiwan, you can find a convenience store.", "ans": ["where"]}, {"kind": "fill", "id": "p2a3", "prompt": "No matter ___ you call me, I\u2019ll answer the phone.", "ans": ["when"]}, {"kind": "fill", "id": "p2a4", "prompt": "No matter ___ you are, rules are rules.", "ans": ["who"]}, {"kind": "fill", "id": "p2a5", "prompt": "No matter ___ happens, don\u2019t give up.", "ans": ["what"]}]}, {"sub": "Practice 2-B \u2014 Rewrite", "note": "Rewrite each sentence using <b>No matter...</b>", "items": [{"kind": "free", "id": "p2b6", "prompt": "It doesn\u2019t matter what people say; I will keep posting my videos.", "model": "No matter what people say, I will keep posting my videos."}, {"kind": "free", "id": "p2b7", "prompt": "It doesn\u2019t matter how often she changes her hairstyle; fans still recognize her.", "model": "No matter how often she changes her hairstyle, fans still recognize her."}, {"kind": "free", "id": "p2b8", "prompt": "It doesn\u2019t matter where a word comes from; it can become part of English.", "model": "No matter where a word comes from, it can become part of English."}]}, {"sub": "Practice 2-C \u2014 Translation", "note": "Translate into English.", "items": [{"kind": "free", "id": "p2c9", "prompt": "\u7121\u8ad6\u4f60\u7528\u4ec0\u9ebc\u8edf\u9ad4\u4fee\u5716\uff0c\u7167\u7247\u90fd\u61c9\u8a72\u770b\u8d77\u4f86\u81ea\u7136\u3002", "model": "No matter what software you use to edit photos, the photos should look natural."}, {"kind": "free", "id": "p2c10", "prompt": "\u7121\u8ad6\u90a3\u4f4d\u660e\u661f\u53bb\u54ea\u88e1\uff0c\u72d7\u4ed4\u968a\u90fd\u6703\u8ddf\u8457\u5979\u3002", "model": "No matter where the star goes, the paparazzi will follow her."}]}]}, {"n": 3, "title": "too + adj. / adv. + (for + O) + to VR", "zh": "\u592a\u2026\u800c\u4e0d\u80fd\u2026", "structure": "S + be + too + adj. + (for + O) + to VR<br>= S + be + so + adj. + that + S + can\u2019t / couldn\u2019t + VR", "notes": ["<b>too... to</b> already has a negative meaning \u2014 do not add <b>not</b>: \u2717 too tired not to go.", "<b>for + person</b> tells who does the infinitive action: <i>too expensive for me to buy</i>.", "If the subject of the sentence is the object of the infinitive, do not add a pronoun at the end: <i>The box is too heavy to carry.</i> (\u2717 carry it)", "<b>too</b> cannot be followed by a that-clause: \u2717 too tired that... (use so... that)."], "examples": ["The old photo was <b>too</b> blurry <b>to</b> use.", "The limited-edition sneakers were <b>too</b> expensive <b>for me to</b> buy.", "The actress ran <b>too</b> fast <b>for</b> the paparazzi <b>to</b> catch."], "practices": [{"sub": "Practice 3-A \u2014 Rewrite", "note": "Rewrite each sentence using <b>too... to</b>.", "items": [{"kind": "free", "id": "p3a1", "prompt": "The gossip was so shocking that nobody could believe it.", "model": "The gossip was too shocking to believe."}, {"kind": "free", "id": "p3a2", "prompt": "The limited-edition sneakers were so expensive that I couldn\u2019t buy them.", "model": "The limited-edition sneakers were too expensive for me to buy."}, {"kind": "free", "id": "p3a3", "prompt": "Tom was so tired that he couldn\u2019t finish editing his video.", "model": "Tom was too tired to finish editing his video."}, {"kind": "free", "id": "p3a4", "prompt": "The word is so new that it isn\u2019t in the dictionary yet.", "model": "The word is too new to be in the dictionary yet."}]}, {"sub": "Practice 3-B \u2014 Error correction", "note": "Each sentence has ONE error. Correct it.", "items": [{"kind": "free", "id": "p3b5", "prompt": "The question is too difficult for me to answer it.", "model": "The question is too difficult for me to answer. (Remove \u201cit\u201d \u2014 the subject \u201cthe question\u201d is already the object of \u201canswer.\u201d)"}, {"kind": "free", "id": "p3b6", "prompt": "The software is too complicated that I can\u2019t use it.", "model": "The software is too complicated for me to use. (Or: The software is so complicated that I can\u2019t use it.)"}]}, {"sub": "Practice 3-C \u2014 Translation", "note": "Translate into English.", "items": [{"kind": "free", "id": "p3c7", "prompt": "\u9019\u5f35\u7167\u7247\u592a\u6a21\u7cca\u4e86\uff0c\u4e0d\u80fd\u7528\u3002", "model": "This photo is too blurry to use."}, {"kind": "free", "id": "p3c8", "prompt": "\u90a3\u500b\u9650\u91cf\u7248\u80cc\u5305\u592a\u8cb4\u4e86\uff0c\u6211\u8cb7\u4e0d\u8d77\u3002", "model": "That limited-edition backpack is too expensive for me to buy."}]}]}, {"n": 4, "title": "N-based / N-V-ing (compound adjectives)", "zh": "\u540d\u8a5e\uff0b\u904e\u53bb\u5206\u8a5e\uff0f\u73fe\u5728\u5206\u8a5e\u69cb\u6210\u7684\u8907\u5408\u5f62\u5bb9\u8a5e", "structure": "N-based + N = N + based on + N\u3000\u4f8b\uff1aa product-based name<br>N-V-ing + N = N + that + V(s) + N\u3000\u4f8b\uff1aimage-editing software", "notes": ["Join the parts with a hyphen and put the compound adjective before a noun.", "<b>N-based</b> = \u201cbased on N\u201d: <i>a plant-based diet = a diet based on plants</i>.", "<b>N-V-ing</b> = \u201cthat Vs N\u201d (active): <i>image-editing software = software that edits images</i>. The noun in the compound is singular (\u2717 images-editing).", "Other common examples: eye-opening, English-speaking, time-consuming, heartbreaking."], "examples": ["Photoshop is an <b>image-editing</b> program.", "Many restaurants in Taiwan now offer <b>plant-based</b> meals.", "Learning about eponyms was an <b>eye-opening</b> experience."], "practices": [{"sub": "Practice 4-A \u2014 Rewrite", "note": "Rewrite each phrase using a compound adjective.", "items": [{"kind": "free", "id": "p4a1", "prompt": "software that edits images", "model": "image-editing software"}, {"kind": "free", "id": "p4a2", "prompt": "a diet based on plants", "model": "a plant-based diet"}, {"kind": "free", "id": "p4a3", "prompt": "a movie based on facts", "model": "a fact-based movie"}, {"kind": "free", "id": "p4a4", "prompt": "a talk that opens your eyes", "model": "an eye-opening talk"}, {"kind": "free", "id": "p4a5", "prompt": "a country where people speak English", "model": "an English-speaking country"}]}, {"sub": "Practice 4-B \u2014 Fill in the blanks", "note": "Use the words in parentheses to form a compound adjective.", "items": [{"kind": "fill", "id": "p4b6", "prompt": "Editing videos is a fun but ___ (time / consume) hobby.", "ans": ["time-consuming"]}, {"kind": "fill", "id": "p4b7", "prompt": "The ending of the movie was so ___ (heart / break) that everyone cried.", "ans": ["heartbreaking"]}, {"kind": "fill", "id": "p4b8", "prompt": "Our school uses a ___ (game / base) app to teach vocabulary.", "ans": ["game-based"]}]}, {"sub": "Practice 4-C \u2014 Translation", "note": "Translate into English.", "items": [{"kind": "free", "id": "p4c9", "prompt": "\u9019\u662f\u4e00\u500b\u4ee5\u96fb\u73a9\u70ba\u57fa\u790e\u7684\u82f1\u6587\u8ab2\u7a0b\u3002", "model": "This is a game-based English course. (video-game-based English course)"}, {"kind": "free", "id": "p4c10", "prompt": "\u4fee\u5716\u8edf\u9ad4\u8b93\u6bcf\u500b\u4eba\u90fd\u80fd\u4fee\u6539\u81ea\u5df1\u7684\u7167\u7247\u3002", "model": "Image-editing software lets everyone modify their own photos."}]}]}, {"n": 5, "title": "be used to + VR", "zh": "\u88ab\u7528\u4f86\u2026", "structure": "S (thing) + be used to + VR...<br>= People use + S + to VR... / S + be used for + N / V-ing", "notes": ["Passive voice: something <b>is used to do</b> something. Here <b>to</b> is part of the infinitive, followed by the base verb.", "Do not confuse it with <b>be used to + V-ing / N</b> (\u201cbe accustomed to\u201d), where <b>to</b> is a preposition.", "The tense is shown by <b>be</b>: <i>were used to light the streets</i> (past)."], "examples": ["The word \u201cphotoshop\u201d <b>is used to describe</b> any edited photo.", "In the old days, torches <b>were used to light</b> the streets.", "\u201cAchilles\u2019 heel\u201d <b>is used to refer to</b> a person\u2019s weak point."], "practices": [{"sub": "Practice 5-A \u2014 Rewrite", "note": "Rewrite each sentence using <b>be used to + VR</b>.", "items": [{"kind": "free", "id": "p5a1", "prompt": "People use the word \u201cboycott\u201d to describe a refusal to buy something.", "model": "The word \u201cboycott\u201d is used to describe a refusal to buy something."}, {"kind": "free", "id": "p5a2", "prompt": "Photographers use long lenses to take pictures from far away.", "model": "Long lenses are used to take pictures from far away."}, {"kind": "free", "id": "p5a3", "prompt": "In the old days, people used torches to light the streets.", "model": "In the old days, torches were used to light the streets."}, {"kind": "free", "id": "p5a4", "prompt": "Some doctors use alternative medicine to treat pain.", "model": "Alternative medicine is used to treat pain."}]}, {"sub": "Practice 5-B \u2014 Word forms", "note": "Write the correct form of the word in parentheses.", "items": [{"kind": "fill", "id": "p5b5", "prompt": "The term \u201cAchilles\u2019 heel\u201d is used to ___ (describe) a person\u2019s weak point.", "ans": ["describe"]}, {"kind": "fill", "id": "p5b6", "prompt": "Cardigans were first used to ___ (keep) soldiers warm.", "ans": ["keep"]}, {"kind": "fill", "id": "p5b7", "prompt": "These old photos are ___ (use) to show what the town looked like 100 years ago.", "ans": ["used"]}]}, {"sub": "Practice 5-C \u2014 Translation", "note": "Translate into English.", "items": [{"kind": "free", "id": "p5c8", "prompt": "\u9019\u500b\u8edf\u9ad4\u88ab\u7528\u4f86\u4fee\u6539\u7167\u7247\u3002", "model": "This software is used to edit photos."}, {"kind": "free", "id": "p5c9", "prompt": "\u300c\u72d7\u4ed4\u968a\u300d\u9019\u500b\u8a5e\u88ab\u7528\u4f86\u6307\u90a3\u4e9b\u8ffd\u9010\u540d\u4eba\u7684\u651d\u5f71\u5e2b\u3002", "model": "The word \u201cpaparazzi\u201d is used to refer to photographers who chase famous people."}]}]}];
+
+/* ---------- free-text checking: required key elements per item ---------- */
+/* Each element: {label, alts:[accepted phrases, lower-case, punctuation-free], absent:[phrases that must NOT appear]} */
+var FREE_CHECK = {
+  p1a1: [{label:"It is said that",alts:["it is said that"]},{label:"cardigan",alts:["cardigan"]},{label:"named after",alts:["named after"]}],
+  p1a2: [{label:"It is believed that",alts:["it is believed that"]},{label:"boycott",alts:["boycott"]},{label:"came from",alts:["came from","come from"]},{label:"a man's name",alts:["a man s name","man s name"]}],
+  p1a3: [{label:"It was reported that",alts:["it was reported that"]},{label:"the singer",alts:["singer"]},{label:"canceled / cancelled",alts:["canceled","cancelled"]},{label:"concert",alts:["concert"]}],
+  p1a4: [{label:"It is rumored that",alts:["it is rumored that"]},{label:"the school",alts:["school"]},{label:"cancel the final exam",alts:["cancel the final exam","cancel the exam"]}],
+  p1c9: [{label:"It is said that",alts:["it is said that"]},{label:"sandwich",alts:["sandwich"]},{label:"derived from",alts:["derived from"]},{label:"an English earl",alts:["english earl","an english earl"]}],
+  p1c10: [{label:"It is rumored that",alts:["it is rumored that"]},{label:"the singer",alts:["singer"]},{label:"release",alts:["release"]},{label:"new album",alts:["new album"]},{label:"next month",alts:["next month"]}],
+  p2b6: [{label:"No matter what",alts:["no matter what"]},{label:"people say",alts:["people say"]},{label:"keep posting",alts:["keep posting","keep post"]},{label:"videos",alts:["video","videos"]}],
+  p2b7: [{label:"No matter how",alts:["no matter how"]},{label:"changes her hairstyle",alts:["changes her hairstyle","change her hairstyle","changes the hairstyle"]},{label:"fans",alts:["fans"]},{label:"recognize",alts:["recognize","recognise"]}],
+  p2b8: [{label:"No matter where",alts:["no matter where"]},{label:"a word",alts:["word"]},{label:"comes from",alts:["comes from","come from"]},{label:"become part of English",alts:["become part of english","part of english"]}],
+  p2c9: [{label:"No matter what",alts:["no matter what"]},{label:"software",alts:["software"]},{label:"edit photos",alts:["edit photos","edit the photos","editing photos"]},{label:"look natural",alts:["look natural"]}],
+  p2c10: [{label:"No matter where",alts:["no matter where"]},{label:"the star",alts:["star"]},{label:"goes",alts:["goes","go"]},{label:"paparazzi",alts:["paparazzi"]},{label:"follow",alts:["follow","follows"]}],
+  p3a1: [{label:"the gossip",alts:["gossip"]},{label:"too shocking",alts:["too shocking"]},{label:"to believe",alts:["to believe"]}],
+  p3a2: [{label:"limited-edition sneakers",alts:["limited edition sneakers","sneakers"]},{label:"too expensive",alts:["too expensive"]},{label:"for me to buy",alts:["for me to buy","to buy"]}],
+  p3a3: [{label:"Tom",alts:["tom"]},{label:"too tired",alts:["too tired"]},{label:"to finish editing",alts:["to finish editing","finish editing"]},{label:"video",alts:["video","videos"]}],
+  p3a4: [{label:"the word",alts:["word"]},{label:"too new",alts:["too new"]},{label:"to be in the dictionary",alts:["to be in the dictionary","in the dictionary"]}],
+  p3b5: [{label:"too difficult for me to answer",alts:["too difficult for me to answer"]},{label:"no extra \u201cit\u201d after \u201canswer\u201d",alts:[],absent:["answer it"]}],
+  p3b6: [{label:"too complicated",alts:["too complicated"]},{label:"for me to use / so \u2026 that",alts:["for me to use","so complicated that"]}],
+  p3c7: [{label:"this photo",alts:["this photo","the photo"]},{label:"too blurry",alts:["too blurry"]},{label:"to use",alts:["to use"]}],
+  p3c8: [{label:"limited-edition backpack",alts:["limited edition backpack","backpack"]},{label:"too expensive",alts:["too expensive"]},{label:"for me to buy",alts:["for me to buy","to buy"]}],
+  p4a1: [{label:"image-editing software",alts:["image editing software"]}],
+  p4a2: [{label:"a plant-based diet",alts:["plant based diet"]}],
+  p4a3: [{label:"a fact-based movie",alts:["fact based movie"]}],
+  p4a4: [{label:"an eye-opening talk",alts:["eye opening talk"]}],
+  p4a5: [{label:"an English-speaking country",alts:["english speaking country"]}],
+  p4c9: [{label:"game-based",alts:["game based"]},{label:"English course",alts:["english course"]}],
+  p4c10: [{label:"image-editing software",alts:["image editing software"]},{label:"modify",alts:["modify"]},{label:"their own photos",alts:["their own photos","own photos"]}],
+  p5a1: [{label:"the word \u201cboycott\u201d",alts:["boycott"]},{label:"is used to describe",alts:["is used to describe"]},{label:"a refusal to buy",alts:["refusal to buy"]}],
+  p5a2: [{label:"long lenses",alts:["long lenses"]},{label:"are used to take pictures",alts:["are used to take pictures","are used to take photos"]}],
+  p5a3: [{label:"torches",alts:["torches"]},{label:"were used to light",alts:["were used to light"]},{label:"the streets",alts:["the streets","streets"]}],
+  p5a4: [{label:"alternative medicine",alts:["alternative medicine"]},{label:"is used to treat",alts:["is used to treat"]},{label:"pain",alts:["pain"]}],
+  p5c8: [{label:"this software",alts:["software"]},{label:"is used to edit photos",alts:["is used to edit photos","is used to edit"]}],
+  p5c9: [{label:"the word \u201cpaparazzi\u201d",alts:["paparazzi"]},{label:"is used to refer to",alts:["is used to refer to"]},{label:"photographers who chase famous people",alts:["photographers who chase","chase famous people","photographers"]}],
+  p4: [{label:"It is said that",alts:["it is said that"]},{label:"derived from",alts:["derived from"]},{label:"In the beginning",alts:["in the beginning"]},{label:"be used to",alts:["is used to","are used to","was used to","were used to","be used to"]},{label:"Over time",alts:["over time"]},{label:"took on / take on",alts:["took on","take on"]},{label:"No matter where",alts:["no matter where"]},{label:"cardigan",alts:["cardigan"]},{label:"a British officer",alts:["british officer"]},{label:"soldiers",alts:["soldiers"]},{label:"keep warm",alts:["keep warm"]},{label:"buttons at the front",alts:["buttons"]},{label:"sweater",alts:["sweater"]},{label:"an interesting story",alts:["interesting story"]}]
+};
+var FREE_STATE = {}; try{FREE_STATE=JSON.parse(localStorage.getItem('l9-handout-freecheck')||'{}');}catch(e){FREE_STATE={};}
+function saveFreeState(){try{localStorage.setItem('l9-handout-freecheck',JSON.stringify(FREE_STATE));}catch(e){}}
+function normFree(s){return ' '+String(s||'').toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/[^a-z0-9']+/g,' ').replace(/'/g,' ').replace(/\s+/g,' ').trim()+' ';}
+function freeElFound(el,text){
+  var ok=!el.alts.length || el.alts.some(function(a){ return text.indexOf(' '+a+' ')>=0; });
+  if(el.absent) el.absent.forEach(function(a){ if(text.indexOf(' '+a+' ')>=0) ok=false; });
+  return ok;
+}
+function checkFree(id){
+  var ta = id==='p4' ? $('p4-text') : $('pat-'+id);
+  var res = id==='p4' ? $('p4-check-result') : document.querySelector('#free-'+id+' .check-result');
+  if(!ta||!res) return null;
+  var els=FREE_CHECK[id]||[];
+  if(!(ta.value||'').trim()){
+    res.innerHTML='<div class="verdict wrong">Write your answer first, then press \u201cCheck my answer\u201d.</div>';
+    ta.classList.remove('correct','wrong','almost');
+    return null;
+  }
+  var text=normFree(ta.value);
+  var found=els.map(function(el){return freeElFound(el,text);});
+  var n=found.filter(function(x){return x;}).length, total=els.length;
+  var verdict = n===total ? 'correct' : (n*2>total ? 'almost' : 'wrong');
+  var msg = verdict==='correct' ? '\u2713 Correct \u2014 you included all '+total+' key points.'
+    : verdict==='almost' ? 'Almost \u2014 you included '+n+' of '+total+' key points. Check the missing ones below.'
+    : 'Try again \u2014 you included '+n+' of '+total+' key points. Compare with the model answer.';
+  res.innerHTML='<div class="verdict '+verdict+'">'+esc(msg)+'</div><ul>'+
+    els.map(function(el,i){return '<li class="'+(found[i]?'found':'missing')+'">'+(found[i]?'\u2713 ':'\u2717 ')+esc(el.label)+'</li>';}).join('')+'</ul>';
+  ta.classList.remove('correct','wrong','almost');
+  ta.classList.add(verdict==='correct'?'correct':verdict==='almost'?'almost':'wrong');
+  FREE_STATE[id]={found:found,verdict:verdict};
+  saveFreeState();
+  if(verdict==='correct') suggestSelf(id); else clearSuggest(id);
+  scheduleSync(); updateProgress();
+  return verdict;
+}
+function restoreFreeChecks(){
+  Object.keys(FREE_STATE).forEach(function(id){
+    var ta = id==='p4' ? $('p4-text') : $('pat-'+id);
+    if(ta && (ta.value||'').trim()) checkFree(id);
+  });
+}
+function suggestSelf(id){
+  var div=document.getElementById('free-'+id); if(!div) return;
+  var got=div.querySelector('.got'); if(!got) return;
+  if(SELF[id]==='got') return;
+  got.classList.add('suggested');
+  var st=div.querySelector('.status'); if(st){ st.textContent='\u2713 All key points found \u2014 tap \u201c\u2713 I got it\u201d to mark it.'; st.className='status sug'; }
+}
+function clearSuggest(id){
+  var div=document.getElementById('free-'+id); if(!div) return;
+  var got=div.querySelector('.got'); if(got) got.classList.remove('suggested');
+  refreshSelfLabel(id,div);
+}
+function refreshSelfLabel(id,div){
+  var st=div.querySelector('.status'); if(!st) return;
+  if(SELF[id]==='got'){ st.textContent='\u2713 You marked: I got it'; st.className='status got'; }
+  else if(SELF[id]==='rev'){ st.textContent='\u21bb Marked: review later'; st.className='status rev'; }
+  else { st.textContent=''; st.className='status'; }
+}
+var P4_MODEL = "Do you know the story behind the word \u201ccardigan\u201d? It is said that it is derived from the name of a British officer. In the beginning, it was just a piece of clothing soldiers used to keep warm. Over time, the word took on a new meaning, and now it is used to refer to any sweater with buttons at the front. No matter where a word comes from, there may be an interesting story behind it.";
+var P4_CHECK = [["It is said that", ["it is said that"]], ["derived from", ["derived from"]], ["In the beginning", ["in the beginning"]], ["be used to", ["is used to", "are used to", "was used to", "were used to", "be used to"]], ["Over time", ["over time"]], ["took on / take on", ["took on", "take on"]], ["No matter where", ["no matter where"]]];
+
+function $(id){return document.getElementById(id);}
+function norm(s){return String(s||'').toLowerCase().replace(/[\s\u00a0]+/g,' ').trim().replace(/[.,;:!?'""]+$/,'');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+/* ---------- persistence ---------- */
+var LSKEY='l9-handout-v1', LSSELF='l9-handout-self';
+var SELF={}; try{SELF=JSON.parse(localStorage.getItem(LSSELF)||'{}');}catch(e){SELF={};}
+function saveSelf(){try{localStorage.setItem(LSSELF,JSON.stringify(SELF));}catch(e){}}
+var saveTimer=null;
+function saveAll(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){
+    var data={};
+    document.querySelectorAll('input[id],textarea[id]').forEach(function(el){
+      if(el.type==='radio'){ if(el.checked) data['radio:'+el.name]=el.value; }
+      else data[el.id]=el.value;
+    });
+    try{localStorage.setItem(LSKEY,JSON.stringify(data));}catch(e){}
+  },250);
+}
+function restoreAll(){
+  var data={}; try{data=JSON.parse(localStorage.getItem(LSKEY)||'{}');}catch(e){}
+  Object.keys(data).forEach(function(k){
+    if(k.indexOf('radio:')===0){
+      var name=k.slice(6);
+      document.querySelectorAll('input[type=radio][name="'+name+'"]').forEach(function(r){r.checked=(r.value===data[k]);});
+    } else {
+      var el=$(k); if(el) el.value=data[k];
+    }
+  });
+}
+document.addEventListener('input',function(e){ if(e.target.matches('input,textarea')) saveAll(); });
+document.addEventListener('change',function(e){ if(e.target.matches('input,textarea')) saveAll(); });
+
+/* ---------- progress ---------- */
+var TOTAL=0;
+function computeTotal(){
+  TOTAL = 151 + 21; // crossword cells + decode numbers
+  TOTAL += document.querySelectorAll('input[data-ans]').length;
+  TOTAL += document.querySelectorAll('.mc').length;
+  TOTAL += document.querySelectorAll('.free-item').length;
+  TOTAL += 1; // Part 4 translation
+}
+function updateProgress(){
+  var done=0;
+  document.querySelectorAll('#xw-grid input').forEach(function(el){
+    if(el.value && el.value.toUpperCase()===el.dataset.sol) done++;
+  });
+  for(var n in DECODE_SOL){ if(DECODE_MAP[n]===DECODE_SOL[n]) done++; }
+  document.querySelectorAll('input[data-ans]').forEach(function(el){
+    if(el.classList.contains('correct')) done++;
+  });
+  document.querySelectorAll('.mc').forEach(function(m){
+    if(m.querySelector('label.correct')) done++;
+  });
+  document.querySelectorAll('.free-item.self-got').length && (done+=document.querySelectorAll('.free-item.self-got').length);
+  if(($('p4-text').value||'').trim().length>=20) done++;
+  var pct=TOTAL?Math.round(done/TOTAL*100):0;
+  $('prog-fill').style.width=pct+'%';
+  $('prog-lbl').textContent='Progress: '+done+' / '+TOTAL+'  ('+pct+'%)';
+  scheduleSync();
+}
+
+/* ---------- crossword ---------- */
+var XWLET={}, XWNUM={}, XWCELLS={};
+XW.forEach(function(w){
+  var cells=[];
+  for(var i=0;i<w.word.length;i++){
+    var r=w.row+(w.dir==='A'?0:i), c=w.col+(w.dir==='A'?i:0);
+    cells.push([r,c]); XWLET[r+','+c]=w.word[i];
+  }
+  w.cells=cells;
+  XWNUM[w.row+','+w.col]=XWNUM[w.row+','+w.col]||[];
+  XWNUM[w.row+','+w.col].push(w.num);
+});
+var selWord=null;
+function buildXW(){
+  var g=$('xw-grid');
+  for(var r=0;r<18;r++) for(var c=0;c<18;c++){
+    var cell=document.createElement('div');
+    var key=r+','+c;
+    if(!XWLET[key]){ cell.className='xw-cell block'; g.appendChild(cell); continue; }
+    cell.className='xw-cell'; cell.dataset.r=r; cell.dataset.c=c;
+    if(XWNUM[key]){ var n=document.createElement('span'); n.className='num'; n.textContent=XWNUM[key][0]; cell.appendChild(n); }
+    var inp=document.createElement('input');
+    inp.id='xw-'+r+'-'+c; inp.maxLength=1; inp.dataset.sol=XWLET[key]; inp.autocomplete='off'; inp.setAttribute('aria-label','crossword letter');
+    cell.appendChild(inp);
+    g.appendChild(cell);
+    XWCELLS[key]=inp;
+  }
+  // clues
+  [['A','clues-a'],['D','clues-d']].forEach(function(pair){
+    var dir=pair[0], ol=$(pair[1]);
+    XW.filter(function(w){return w.dir===dir;}).forEach(function(w){
+      var li=document.createElement('li');
+      li.textContent=w.num+'. '+w.clue;
+      li.dataset.num=w.num; li.dataset.dir=dir;
+      li.addEventListener('click',function(){ selectWord(w.num,dir,true); });
+      ol.appendChild(li);
+    });
+  });
+  g.addEventListener('click',function(e){
+    var cell=e.target.closest('.xw-cell'); if(!cell||cell.classList.contains('block')) return;
+    var r=+cell.dataset.r, c=+cell.dataset.c;
+    var words=XW.filter(function(w){return w.cells.some(function(cc){return cc[0]===r&&cc[1]===c;});});
+    if(!words.length) return;
+    var cur=words.find(function(w){return selWord&&w.num===selWord.num&&w.dir===selWord.dir;});
+    var next;
+    if(cur && words.length>1){ next=words.find(function(w){return w!==cur;}); }
+    else if(cur){ next=cur; }
+    else { next=words.find(function(w){return w.row===r&&w.col===c;})||words[0]; }
+    selectWord(next.num,next.dir,false);
+    var inp=XWCELLS[r+','+c]; if(inp) inp.focus();
+  });
+  g.addEventListener('input',function(e){
+    var inp=e.target; if(!inp.dataset.sol) return;
+    inp.value=inp.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,1);
+    inp.classList.remove('correct','wrong','given');
+    if(inp.value && selWord) moveInWord(selWord,1,inp);
+    refreshXWState();
+    updateProgress();
+  });
+  g.addEventListener('keydown',function(e){
+    var inp=e.target; if(!inp.dataset.sol||!selWord) return;
+    if(e.key==='Backspace' && !inp.value){ e.preventDefault(); moveInWord(selWord,-1,inp,true); }
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); moveInWord(selWord,1,inp); }
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); moveInWord(selWord,-1,inp); }
+  });
+  buildWordBank();
+  selectWord(2,'A',false);
+}
+function wordBy(num,dir){ return XW.find(function(w){return w.num===num&&w.dir===dir;}); }
+function selectWord(num,dir,focusFirst){
+  selWord=wordBy(num,dir); if(!selWord) return;
+  document.querySelectorAll('.xw-cell').forEach(function(c){c.classList.remove('sel','selword');});
+  selWord.cells.forEach(function(cc){
+    var cell=XWCELLS[cc[0]+','+cc[1]]; if(cell) cell.parentElement.classList.add('selword');
+  });
+  var start=XWCELLS[selWord.row+','+selWord.col];
+  if(start) start.parentElement.classList.add('sel');
+  document.querySelectorAll('.clues li').forEach(function(li){
+    li.classList.toggle('sel', +li.dataset.num===num && li.dataset.dir===dir);
+  });
+  if(focusFirst && start) start.focus();
+}
+function moveInWord(w,step,fromInp,clearPrev){
+  var idx=w.cells.findIndex(function(cc){return XWCELLS[cc[0]+','+cc[1]]===fromInp;});
+  var ni=idx+step;
+  if(ni<0) ni=0; if(ni>=w.cells.length) ni=w.cells.length-1;
+  var target=XWCELLS[w.cells[ni][0]+','+w.cells[ni][1]];
+  if(clearPrev && ni!==idx && target) target.value='';
+  if(target) target.focus();
+}
+$('xw-check').addEventListener('click',function(){
+  var ok=0, filled=0;
+  Object.keys(XWCELLS).forEach(function(k){
+    var el=XWCELLS[k];
+    if(el.value){ filled++; if(el.value.toUpperCase()===el.dataset.sol){el.classList.add('correct');el.classList.remove('wrong');ok++;} else {el.classList.add('wrong');el.classList.remove('correct');} }
+    else { el.classList.remove('correct','wrong'); }
+  });
+  $('xw-score').textContent=ok+' / 151 letters correct'+(filled<151?' ('+filled+' filled)':'')+'.';
+  $('xw-score').className='score'+(ok===151?' ok':'');
+  refreshXWState();
+  updateProgress();
+});
+$('xw-hint').addEventListener('click',function(){
+  if(!selWord) return;
+  for(var i=0;i<selWord.cells.length;i++){
+    var el=XWCELLS[selWord.cells[i][0]+','+selWord.cells[i][1]];
+    if(!el.value || el.value.toUpperCase()!==el.dataset.sol){ el.value=el.dataset.sol; el.classList.remove('wrong'); el.classList.add('given'); saveAll(); refreshXWState(); updateProgress(); return; }
+  }
+});
+$('xw-reveal').addEventListener('click',function(){
+  if(!selWord) return;
+  selWord.cells.forEach(function(cc){ var el=XWCELLS[cc[0]+','+cc[1]]; el.value=el.dataset.sol; el.classList.remove('wrong'); el.classList.add('given'); });
+  saveAll(); refreshXWState(); updateProgress();
+});
+$('xw-clear').addEventListener('click',function(){
+  if(!selWord) return;
+  selWord.cells.forEach(function(cc){ var el=XWCELLS[cc[0]+','+cc[1]]; el.value=''; el.classList.remove('correct','wrong','given'); });
+  saveAll(); refreshXWState(); updateProgress();
+});
+
+/* ---------- crossword word bank + instant feedback ---------- */
+var XWGLOSS={IMAGE:'影像／形象',REVEAL:'揭露',EXISTENCE:'存在',GOSSIP:'八卦',EDITION:'版本',PAPARAZZI:'狗仔隊',PLURAL:'複數的',USAGE:'用法',DIGITAL:'數位的',COMBINATION:'組合',PHOTOSHOP:'修圖',WIDESPREAD:'普遍的',FEATURE:'特色',CHASE:'追逐',CONSTANTLY:'不斷地',RELEASE:'發布／釋放',GENERAL:'一般的',SOFTWARE:'軟體',MODIFY:'修改',STANDARD:'標準',DERIVE:'源自',BRAND:'品牌',ALTERNATIVE:'替代的／另一種選擇',EPONYM:'以人名命名的詞'};
+var XWBANKORDER=['EPONYM','GOSSIP','DIGITAL','DERIVE','BRAND','WIDESPREAD','REVEAL','SOFTWARE','PLURAL','CHASE','EDITION','MODIFY','IMAGE','ALTERNATIVE','USAGE','FEATURE','PAPARAZZI','GENERAL','COMBINATION','RELEASE','CONSTANTLY','STANDARD','EXISTENCE','PHOTOSHOP'];
+var XWCHIPS={};
+function buildWordBank(){
+  var bank=$('xw-bank'); if(!bank) return;
+  XWBANKORDER.forEach(function(word){
+    var b=document.createElement('button');
+    b.type='button'; b.className='xw-chip'; b.dataset.word=word;
+    b.innerHTML='<b>'+word.toLowerCase()+'</b> <span class="gl">'+esc(XWGLOSS[word]||'')+' ('+word.length+')</span>';
+    b.addEventListener('click',function(){ bankTap(word); });
+    bank.appendChild(b);
+    XWCHIPS[word]=b;
+  });
+}
+function xwMsg(t){ var m=$('xw-bank-msg'); if(m) m.textContent=t||''; }
+function wordFilled(w){ return w.cells.every(function(cc){ return !!XWCELLS[cc[0]+','+cc[1]].value; }); }
+function wordCorrect(w){ return w.cells.every(function(cc){ var el=XWCELLS[cc[0]+','+cc[1]]; return el.value && el.value.toUpperCase()===el.dataset.sol; }); }
+function bankTap(word){
+  if(!selWord){ xwMsg('先點選格子裡的一個單字（或點提示），再點單字銀行裡的單字喔！'); return; }
+  if(wordCorrect(selWord)){
+    xwMsg('你選的單字已經答對了！幫你跳到下一個還沒完成的單字。');
+    var nx=XW.find(function(w){ return !wordCorrect(w); });
+    if(nx) selectWord(nx.num,nx.dir,false);
+    return;
+  }
+  if(word.length!==selWord.word.length){
+    xwMsg('「'+word.toLowerCase()+'」有 '+word.length+' 個字母，你選的單字需要 '+selWord.word.length+' 個字母，長度不合。換一個試試！');
+    return;
+  }
+  var target=selWord;
+  target.cells.forEach(function(cc,i){
+    var el=XWCELLS[cc[0]+','+cc[1]];
+    el.value=word[i]; el.classList.remove('given');
+  });
+  saveAll(); refreshXWState(); updateProgress();
+  if(wordCorrect(target)){
+    xwMsg('答對了！「'+word.toLowerCase()+'」完成 ✓');
+    var next=XW.find(function(w){ return !wordCorrect(w); });
+    if(next) selectWord(next.num,next.dir,false);
+  } else {
+    xwMsg('填好了，不過有幾個字母不對（紅色的）。再想想，或換一個單字！');
+  }
+}
+var LSXWGIVEN='l9-handout-xw-given', lastGivenSaved='';
+function saveGiven(){
+  var keys=Object.keys(XWCELLS).filter(function(k){ return XWCELLS[k].classList.contains('given'); }).sort();
+  var s=JSON.stringify(keys);
+  if(s===lastGivenSaved) return;
+  lastGivenSaved=s;
+  try{localStorage.setItem(LSXWGIVEN,s);}catch(e){}
+}
+function restoreGiven(){
+  var keys=[]; try{keys=JSON.parse(localStorage.getItem(LSXWGIVEN)||'[]');}catch(e){}
+  keys.forEach(function(k){ var el=XWCELLS[k]; if(el&&el.value) el.classList.add('given'); });
+  lastGivenSaved=JSON.stringify(Object.keys(XWCELLS).filter(function(k){ return XWCELLS[k].classList.contains('given'); }).sort());
+}
+function refreshXWState(){
+  var doneWords=0;
+  XW.forEach(function(w){
+    var correct=wordCorrect(w);
+    if(correct) doneWords++;
+    if(wordFilled(w)){
+      w.cells.forEach(function(cc){
+        var el=XWCELLS[cc[0]+','+cc[1]];
+        var ok=el.value.toUpperCase()===el.dataset.sol;
+        el.classList.toggle('correct',ok);
+        el.classList.toggle('wrong',!ok);
+      });
+    }
+    var chip=XWCHIPS[w.word]; if(chip) chip.classList.toggle('done',correct);
+    document.querySelectorAll('.clues li').forEach(function(li){
+      if(+li.dataset.num===w.num && li.dataset.dir===w.dir) li.classList.toggle('done',correct);
+    });
+  });
+  var p=$('xw-progress');
+  if(p){
+    var note='';
+    if(doneWords===24) note=' 🎉 全部完成！你完成了所有 24 個單字，太棒了！';
+    else if(doneWords>=12) note=' 完成一半以上了，繼續加油！';
+    else if(doneWords>=1) note=' 很好的開始，繼續！';
+    p.textContent='已完成 '+doneWords+' / 24 個單字'+note;
+    p.className='score'+(doneWords===24?' ok':'');
+  }
+  saveGiven();
+}
+$('xw-first').addEventListener('click',function(){
+  XW.forEach(function(w){
+    var el=XWCELLS[w.row+','+w.col];
+    if(el && el.value.toUpperCase()!==el.dataset.sol){ el.value=el.dataset.sol; el.classList.add('given'); el.classList.remove('wrong'); }
+  });
+  xwMsg('每個字的第一個字母都給你了（藍色的）。從這些字母開始想想看！');
+  saveAll(); refreshXWState(); updateProgress();
+});
+
+/* ---------- decode ---------- */
+var DECODE_MAP={2:'T',16:'H',6:'W'};
+var GIVEN={2:'T',16:'H',6:'W'};
+function buildDecode(){
+  var ct=$('code-table');
+  for(var L=0;L<26;L++){
+    var letter=String.fromCharCode(65+L);
+    var div=document.createElement('div'); div.className='code-cell';
+    div.innerHTML='<div class="ltr">'+letter+'</div>';
+    var inp=document.createElement('input');
+    inp.type='text'; inp.maxLength=2; inp.id='dc-code-'+letter; inp.setAttribute('aria-label','number for '+letter);
+    div.appendChild(inp); ct.appendChild(div);
+    inp.addEventListener('input',function(ev){
+      var el=ev.target; var ltr=el.id.replace('dc-code-','');
+      var n=parseInt(el.value.replace(/\D/g,''),10);
+      if(!n||n<1||n>26){ el.value=''; return; }
+      if(GIVEN[n] && GIVEN[n]!==ltr){ el.value=''; return; }
+      setDecode(n,ltr); el.value=String(n); saveAll(); updateProgress();
+    });
+  }
+  var wrap=$('msg-rows');
+  DECODE_ROWS.forEach(function(row,ri){
+    var div=document.createElement('div'); div.className='msg-row';
+    row.forEach(function(cell,ci){
+      if(cell.t==='s'){ var sp=document.createElement('div'); sp.className='msg-space'; div.appendChild(sp); return; }
+      if(cell.t==='p'){ var p=document.createElement('div'); p.className='msg-cell'; p.innerHTML='<span class="p">'+esc(cell.c)+'</span>'; div.appendChild(p); return; }
+      var mc=document.createElement('div'); mc.className='msg-cell';
+      var inp=document.createElement('input');
+      inp.type='text'; inp.maxLength=1; inp.id='dc-m-'+ri+'-'+ci; inp.dataset.num=cell.n;
+      if(cell.t==='g'){ inp.value=cell.l; inp.disabled=true; inp.classList.add('given'); }
+      mc.appendChild(inp);
+      var num=document.createElement('span'); num.className='n'; num.textContent=cell.n; mc.appendChild(num);
+      div.appendChild(mc);
+      inp.addEventListener('input',function(ev){
+        var el=ev.target; var v=el.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,1); el.value=v;
+        if(v) setDecode(+el.dataset.num,v);
+        saveAll(); updateProgress();
+      });
+    });
+    wrap.appendChild(div);
+  });
+  syncDecode();
+}
+function setDecode(n,ltr){
+  DECODE_MAP[n]=ltr;
+  document.querySelectorAll('#msg-rows input[data-num="'+n+'"]').forEach(function(el){ if(!el.disabled) el.value=ltr; });
+  syncCodeTable();
+}
+function syncCodeTable(){
+  for(var L=0;L<26;L++){
+    var letter=String.fromCharCode(65+L);
+    var el=$('dc-code-'+letter); if(!el) continue;
+    var found=null;
+    for(var n in DECODE_MAP){ if(DECODE_MAP[n]===letter) found=n; }
+    el.value=found?String(found):'';
+  }
+}
+function syncDecode(){
+  document.querySelectorAll('#msg-rows input[data-num]').forEach(function(el){
+    if(!el.disabled) el.value=DECODE_MAP[+el.dataset.num]||'';
+  });
+  syncCodeTable();
+}
+$('dc-check').addEventListener('click',function(){
+  var ok=0, total=Object.keys(DECODE_SOL).length;
+  for(var L=0;L<26;L++){
+    var letter=String.fromCharCode(65+L);
+    var el=$('dc-code-'+letter);
+    var n=null; for(var k in DECODE_MAP){ if(DECODE_MAP[k]===letter) n=+k; }
+    el.classList.remove('correct','wrong');
+    if(n!==null){ if(DECODE_SOL[n]===letter){el.classList.add('correct');} else {el.classList.add('wrong');} }
+  }
+  document.querySelectorAll('#msg-rows input[data-num]').forEach(function(el){
+    var n=+el.dataset.num;
+    el.classList.remove('correct','wrong');
+    if(el.value){ if(el.value.toUpperCase()===DECODE_SOL[n]) el.classList.add('correct'); else el.classList.add('wrong'); }
+  });
+  for(var n2 in DECODE_SOL){ if(DECODE_MAP[n2]===DECODE_SOL[n2]) ok++; }
+  $('dc-score').textContent=ok+' / '+total+' letters decoded correctly.';
+  $('dc-score').className='score'+(ok===total?' ok':'');
+  updateProgress();
+});
+$('dc-hint').addEventListener('click',function(){
+  for(var n in DECODE_SOL){ if(DECODE_MAP[n]!==DECODE_SOL[n]){ setDecode(+n,DECODE_SOL[n]); saveAll(); updateProgress(); return; } }
+});
+$('dc-show').addEventListener('click',function(){
+  for(var n in DECODE_SOL) DECODE_MAP[n]=DECODE_SOL[n];
+  syncDecode();
+  var d=$('dc-decoded'); d.textContent=DECODE_TEXT; d.classList.add('show');
+  saveAll(); updateProgress();
+});
+$('dc-clear').addEventListener('click',function(){
+  DECODE_MAP={2:'T',16:'H',6:'W'}; syncDecode();
+  document.querySelectorAll('#code-table input,#msg-rows input').forEach(function(el){el.classList.remove('correct','wrong');});
+  $('dc-decoded').classList.remove('show'); $('dc-score').textContent='';
+  saveAll(); updateProgress();
+});
+
+/* ---------- Part 2 exercises ---------- */
+var lastBlank=null;
+document.addEventListener('focusin',function(e){
+  if(e.target.matches('input.blank')) lastBlank=e.target;
+});
+function renderSections(){
+  var wrap=$('ex-sections');
+  ['A1','A2','B','C','D'].forEach(function(key){
+    var s=EX[key];
+    var sec=document.createElement('div'); sec.id='sec-'+key;
+    sec.innerHTML='<h3>'+esc(s.title)+'</h3><p class="sub">'+esc(s.note)+'</p>';
+    if(s.bank){
+      var bank=document.createElement('div'); bank.className='bank';
+      s.bank.forEach(function(w){
+        var chip=document.createElement('button'); chip.type='button'; chip.className='chip'; chip.textContent=w;
+        chip.addEventListener('click',function(){
+          if(lastBlank && lastBlank.closest('#sec-'+key)){ lastBlank.value=w; lastBlank.classList.remove('correct','wrong'); saveAll(); updateProgress(); }
+          else { var first=sec.querySelector('input.blank'); if(first){first.focus(); first.value=w; saveAll();} }
+        });
+        bank.appendChild(chip);
+      });
+      sec.appendChild(bank);
+    }
+    s.items.forEach(function(it,i){
+      var div=document.createElement('div'); div.className='ex';
+      var num=document.createElement('span'); num.className='q'; num.textContent=(i+1)+'. ';
+      div.appendChild(num);
+      var parts=it.prompt.split('___');
+      parts.forEach(function(p,pi){
+        div.appendChild(document.createTextNode(p));
+        if(pi<parts.length-1){
+          var inp=document.createElement('input'); inp.type='text'; inp.className='blank'+(it.ans[0].length>10?' wide':'');
+          inp.id='ex-'+key+'-'+(i+1); inp.dataset.ans=JSON.stringify(it.ans); inp.autocomplete='off';
+          div.appendChild(inp);
+        }
+      });
+      sec.appendChild(div);
+    });
+    sec.appendChild(controls(key));
+    wrap.appendChild(sec);
+  });
+  // E passage
+  var secE=document.createElement('div'); secE.id='sec-E';
+  secE.innerHTML='<h3>'+esc(EX.E.title)+'</h3><p class="sub">'+esc(EX.E.note)+' <b>Note:</b> blank 6 can be <b>modify</b> (model answer) or <b>edit</b> \u2014 both are accepted.</p>';
+  var bank=document.createElement('div'); bank.className='bank';
+  EX.E.bank.forEach(function(w){
+    var chip=document.createElement('button'); chip.type='button'; chip.className='chip'; chip.textContent=w;
+    chip.addEventListener('click',function(){
+      if(lastBlank && lastBlank.closest('#sec-E')){ lastBlank.value=w; lastBlank.classList.remove('correct','wrong'); saveAll(); }
+      else { var first=secE.querySelector('input.blank'); if(first){first.focus(); first.value=w; saveAll();} }
+    });
+    bank.appendChild(chip);
+  });
+  secE.appendChild(bank);
+  var p=document.createElement('p'); p.style.lineHeight='2.1';
+  E_PASSAGE.forEach(function(seg){
+    if(typeof seg==='string'){ p.appendChild(document.createTextNode(seg)); }
+    else {
+      var b=document.createElement('b'); b.textContent='('+seg+') ';
+      p.appendChild(b);
+      var inp=document.createElement('input'); inp.type='text'; inp.className='blank'; inp.id='ex-E-'+seg;
+      inp.dataset.ans=JSON.stringify(E_ANS[seg]); inp.autocomplete='off';
+      p.appendChild(inp);
+    }
+  });
+  secE.appendChild(p);
+  secE.appendChild(controls('E'));
+  wrap.appendChild(secE);
+  // F multiple choice
+  var secF=document.createElement('div'); secF.id='sec-F';
+  secF.innerHTML='<h3>'+esc(EX.F.title)+'</h3><p class="sub">'+esc(EX.F.note)+'</p>';
+  EX.F.items.forEach(function(it,i){
+    var div=document.createElement('div'); div.className='ex mc'; div.dataset.correct=it.ans;
+    var q=document.createElement('div'); q.className='q'; q.textContent=(i+1)+'. '+it.prompt; div.appendChild(q);
+    it.opts.forEach(function(o,oi){
+      var letter='ABCD'[oi];
+      var lab=document.createElement('label');
+      var r=document.createElement('input'); r.type='radio'; r.name='mc-F-'+(i+1); r.value=letter;
+      lab.appendChild(r); lab.appendChild(document.createTextNode(' ('+letter+') '+o));
+      div.appendChild(lab);
+    });
+    secF.appendChild(div);
+  });
+  secF.appendChild(controls('F'));
+  wrap.appendChild(secF);
+}
+function controls(key){
+  var div=document.createElement('div');
+  var chk=document.createElement('button'); chk.type='button'; chk.className='btn'; chk.textContent='Check';
+  var show=document.createElement('button'); show.type='button'; show.className='btn ghost'; show.textContent='Show answers';
+  var clr=document.createElement('button'); clr.type='button'; clr.className='btn warn'; clr.textContent='Clear';
+  var sc=document.createElement('span'); sc.className='score'; sc.id='score-'+key;
+  chk.addEventListener('click',function(){ checkSection(key,sc); });
+  show.addEventListener('click',function(){ showSection(key); checkSection(key,sc); });
+  clr.addEventListener('click',function(){
+    document.querySelectorAll('#sec-'+key+' input[type=text]').forEach(function(el){el.value='';el.classList.remove('correct','wrong');});
+    document.querySelectorAll('#sec-'+key+' .mc label').forEach(function(l){l.classList.remove('correct','wrong');});
+    document.querySelectorAll('#sec-'+key+' input[type=radio]').forEach(function(r){r.checked=false;});
+    sc.textContent=''; saveAll(); updateProgress();
+  });
+  div.appendChild(chk); div.appendChild(show); div.appendChild(clr); div.appendChild(sc);
+  return div;
+}
+function checkSection(key,sc){
+  var sec=$('sec-'+key), ok=0, total=0;
+  sec.querySelectorAll('input[data-ans]').forEach(function(el){
+    total++;
+    var ans=JSON.parse(el.dataset.ans);
+    var v=norm(el.value);
+    el.classList.remove('correct','wrong');
+    if(v){ if(ans.some(function(a){return norm(a)===v;})){el.classList.add('correct');ok++;} else el.classList.add('wrong'); }
+  });
+  sec.querySelectorAll('.mc').forEach(function(m){
+    total++;
+    var picked=m.querySelector('input[type=radio]:checked');
+    m.querySelectorAll('label').forEach(function(l){l.classList.remove('correct','wrong');});
+    if(picked){
+      var lab=picked.closest('label');
+      if(picked.value===m.dataset.correct){lab.classList.add('correct');ok++;}
+      else { lab.classList.add('wrong'); m.querySelectorAll('label')[ 'ABCD'.indexOf(m.dataset.correct) ].classList.add('correct'); }
+    }
+  });
+  sc.textContent=ok+' / '+total+' correct.';
+  sc.className='score'+(total&&ok===total?' ok':'');
+  updateProgress();
+}
+function showSection(key){
+  var sec=$('sec-'+key);
+  sec.querySelectorAll('input[data-ans]').forEach(function(el){
+    var ans=JSON.parse(el.dataset.ans); el.value=ans[0];
+  });
+  sec.querySelectorAll('.mc').forEach(function(m){
+    var r=m.querySelector('input[type=radio][value="'+m.dataset.correct+'"]'); if(r) r.checked=true;
+  });
+  saveAll();
+}
+
+/* ---------- Part 3 patterns ---------- */
+function renderPatterns(){
+  var wrap=$('pat-sections');
+  PAT.forEach(function(pat){
+    var det=document.createElement('details'); det.className='pat'; if(pat.n===1) det.open=true;
+    var sum=document.createElement('summary');
+    sum.innerHTML='Pattern '+pat.n+' &nbsp;'+esc(pat.title)+' <span class="zh">'+esc(pat.zh)+'</span>';
+    det.appendChild(sum);
+    var st=document.createElement('div'); st.className='struct'; st.innerHTML='<b>\u53e5\u578b\u7d50\u69cb</b><br>'+pat.structure; det.appendChild(st);
+    var ul=document.createElement('ul');
+    pat.notes.forEach(function(n){ var li=document.createElement('li'); li.innerHTML=n; ul.appendChild(li); });
+    det.appendChild(ul);
+    var ex=document.createElement('div');
+    ex.innerHTML='<b>\u4f8b\u53e5</b><ul>'+pat.examples.map(function(e){return '<li>'+e+'</li>';}).join('')+'</ul>';
+    det.appendChild(ex);
+    pat.practices.forEach(function(pr){
+      var h=document.createElement('h3'); h.textContent=pr.sub; det.appendChild(h);
+      var note=document.createElement('p'); note.className='sub'; note.innerHTML=pr.note; det.appendChild(note);
+      pr.items.forEach(function(it,idx){
+        var div=document.createElement('div'); div.className='ex';
+        var q=document.createElement('div'); q.className='q'; q.textContent=(idx+1)+'. '+it.prompt; div.appendChild(q);
+        if(it.kind==='fill'){
+          var inp=document.createElement('input'); inp.type='text'; inp.className='blank'; inp.id='pat-'+it.id;
+          inp.dataset.ans=JSON.stringify(it.ans); inp.autocomplete='off';
+          div.appendChild(inp);
+          var chk=document.createElement('button'); chk.type='button'; chk.className='btn ghost'; chk.textContent='Check';
+          chk.addEventListener('click',function(){
+            var v=norm(inp.value); inp.classList.remove('correct','wrong');
+            if(v){ if(it.ans.some(function(a){return norm(a)===v;})){inp.classList.add('correct');} else inp.classList.add('wrong'); }
+            updateProgress();
+          });
+          div.appendChild(chk);
+        } else {
+          div.classList.add('free-item'); div.id='free-'+it.id;
+          if(SELF[it.id]==='got') div.classList.add('self-got');
+          if(SELF[it.id]==='rev') div.classList.add('self-rev');
+          var ta=document.createElement('textarea'); ta.id='pat-'+it.id; ta.setAttribute('data-persist',''); ta.placeholder='Write your sentence here...';
+          div.appendChild(ta);
+          var mb=document.createElement('button'); mb.type='button'; mb.className='btn ghost'; mb.textContent='Show model answer';
+          var md=document.createElement('div'); md.className='model'; md.textContent=it.model;
+          mb.addEventListener('click',function(){ md.classList.toggle('show'); mb.textContent=md.classList.contains('show')?'Hide model answer':'Show model answer'; });
+          var cb=document.createElement('button'); cb.type='button'; cb.className='btn'; cb.textContent='Check my answer';
+          var cr=document.createElement('div'); cr.className='check-result';
+          cb.addEventListener('click',function(){ checkFree(it.id); });
+          ta.addEventListener('input',function(){
+            cr.innerHTML=''; ta.classList.remove('correct','wrong','almost');
+            var g=div.querySelector('.got'); if(g) g.classList.remove('suggested');
+            refreshSelfLabel(it.id,div);
+          });
+          var sm=document.createElement('div'); sm.className='selfmark';
+          var got=document.createElement('button'); got.type='button'; got.className='btn got'+(SELF[it.id]==='got'?' on':''); got.textContent='\u2713 I got it';
+          var rev=document.createElement('button'); rev.type='button'; rev.className='btn rev'+(SELF[it.id]==='rev'?' on':''); rev.textContent='\u2717 Review later';
+          var st=document.createElement('span'); st.className='status';
+          got.addEventListener('click',function(){ setSelf(it.id,'got',div); });
+          rev.addEventListener('click',function(){ setSelf(it.id,'rev',div); });
+          sm.appendChild(got); sm.appendChild(rev); sm.appendChild(st);
+          div.appendChild(mb); div.appendChild(md); div.appendChild(cb); div.appendChild(cr); div.appendChild(sm);
+          refreshSelfLabel(it.id,div);
+        }
+        det.appendChild(div);
+      });
+    });
+    wrap.appendChild(det);
+  });
+}
+function setSelf(id,val,div){
+  var got=div.querySelector('.got'), rev=div.querySelector('.rev');
+  if(SELF[id]===val){ delete SELF[id]; } else { SELF[id]=val; }
+  div.classList.toggle('self-got',SELF[id]==='got');
+  div.classList.toggle('self-rev',SELF[id]==='rev');
+  if(got){ got.classList.toggle('on',SELF[id]==='got'); got.classList.remove('suggested'); }
+  if(rev) rev.classList.toggle('on',SELF[id]==='rev');
+  refreshSelfLabel(id,div);
+  saveSelf(); updateProgress(); scheduleSync();
+}
+
+/* ---------- Part 4 ---------- */
+function initP4(){
+  $('p4-model').textContent=P4_MODEL;
+  $('p4-model-btn').addEventListener('click',function(){
+    var m=$('p4-model'); m.classList.toggle('show');
+    this.textContent=m.classList.contains('show')?'Hide model translation':'Show model translation';
+  });
+  $('p4-check').addEventListener('click',function(){ checkFree('p4'); });
+  $('p4-got').addEventListener('click',function(){ setSelf('p4','got',$('free-p4')); });
+  $('p4-rev').addEventListener('click',function(){ setSelf('p4','rev',$('free-p4')); });
+  $('p4-text').addEventListener('input',function(){
+    $('p4-check-result').innerHTML='';
+    this.classList.remove('correct','wrong','almost');
+    var g=$('p4-got'); if(g) g.classList.remove('suggested');
+    refreshSelfLabel('p4',$('free-p4'));
+  });
+  refreshSelfLabel('p4',$('free-p4'));
+  var ul=$('p4-checklist');
+  P4_CHECK.forEach(function(pair){
+    var li=document.createElement('li'); li.textContent=pair[0]; ul.appendChild(li);
+  });
+  $('p4-text').addEventListener('input',function(){
+    var t=' '+norm(this.value).replace(/[^a-z0-9 ]/g,' ')+' ';
+    var lis=ul.querySelectorAll('li');
+    P4_CHECK.forEach(function(pair,i){
+      var hit=pair[1].some(function(ph){ return t.indexOf(' '+norm(ph)+' ')>=0 || t.indexOf(norm(ph))>=0; });
+      lis[i].classList.toggle('done',hit);
+    });
+    updateProgress();
+  });
+}
+
+
+/* ---------- teacher tracking (Firebase, free Spark project) ---------- */
+var TEACHER_EMAIL='juno@cmsh.cyc.edu.tw';
+var FIREBASE_CONFIG = {
+    apiKey: "AIzaSyA8UwMOBJ0Auk1aMgc48YoSZzbx_QjkE5Q",
+    authDomain: "lesson-8-ban-doh-digital-quiz.firebaseapp.com",
+    projectId: "lesson-8-ban-doh-digital-quiz",
+    storageBucket: "lesson-8-ban-doh-digital-quiz.firebasestorage.app",
+    messagingSenderId: "445498524782",
+    appId: "1:445498524782:web:714a8273d741e6a3a7927f",
+    measurementId: "G-R9ML0TMW90"
+  };
+var fbDb=null, fbAuth=null, currentUser=null, syncTimer=null, syncedOnce=false, tdRows=[];
+function serverTs(){ try{ return firebase.firestore.FieldValue.serverTimestamp(); }catch(e){ return new Date(); } }
+function initFirebaseTracking(){
+  if(typeof firebase==='undefined'||!firebase.firestore){ $('sync-note').textContent='Teacher tracking unavailable (offline) \u2014 answers still save on this device.'; return; }
+  try{
+    if(!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+    fbAuth=firebase.auth(); fbDb=firebase.firestore();
+  }catch(e){ $('sync-note').textContent='Teacher tracking unavailable \u2014 answers still save on this device.'; return; }
+  $('auth-btn').addEventListener('click',function(){
+    fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider())
+      .catch(function(e){ $('sync-note').textContent='Sign-in failed: '+e.message; });
+  });
+  $('auth-out').addEventListener('click',function(){ fbAuth.signOut(); });
+  $('td-refresh').addEventListener('click',loadTeacherDashboard);
+  $('td-csv').addEventListener('click',exportTeacherCSV);
+  fbAuth.onAuthStateChanged(function(u){
+    currentUser=u||null;
+    if(u){
+      $('auth-btn').classList.add('hidden');
+      $('auth-out').classList.remove('hidden');
+      var who=$('auth-user'); who.classList.remove('hidden');
+      who.textContent='Signed in as '+(u.displayName||u.email)+' ('+u.email+')';
+      $('sync-note').textContent='Signed in \u2014 progress syncs for your teacher to see.';
+      if(u.email===TEACHER_EMAIL){ $('teacher-dash').classList.remove('hidden'); loadTeacherDashboard(); }
+      else { $('teacher-dash').classList.add('hidden'); }
+      scheduleSync();
+    } else {
+      $('auth-btn').classList.remove('hidden');
+      $('auth-out').classList.add('hidden');
+      $('auth-user').classList.add('hidden');
+      $('teacher-dash').classList.add('hidden');
+      $('sync-note').textContent='Not signed in \u2014 your answers are saved on this device only.';
+    }
+  });
+}
+function identity(){ return {cls:($('f-class').value||'').trim(), no:($('f-no').value||'').trim(), name:($('f-name').value||'').trim()}; }
+function sectionScore(key){
+  var sec=$('sec-'+key); if(!sec) return {correct:0,total:0};
+  var total=0, ok=0;
+  sec.querySelectorAll('input[data-ans]').forEach(function(el){ total++; if(el.classList.contains('correct')) ok++; });
+  sec.querySelectorAll('.mc').forEach(function(m){ total++; if(m.querySelector('label.correct')) ok++; });
+  return {correct:ok,total:total};
+}
+function collectProgress(){
+  var done=0, total=TOTAL;
+  var mm=$('prog-lbl').textContent.match(/(\d+) \/ (\d+)/);
+  if(mm){ done=+mm[1]; total=+mm[2]; }
+  var xwOk=0; Object.keys(XWCELLS).forEach(function(k){ var el=XWCELLS[k]; if(el.value&&el.value.toUpperCase()===el.dataset.sol) xwOk++; });
+  var dcOk=0; for(var n in DECODE_SOL){ if(DECODE_MAP[n]===DECODE_SOL[n]) dcOk++; }
+  var p2={}, p2Ok=0, p2Tot=0;
+  ['A1','A2','B','C','D','E','F'].forEach(function(k){ var sc=sectionScore(k); p2[k]=sc; p2Ok+=sc.correct; p2Tot+=sc.total; });
+  var patFillOk=0, patFillTot=0;
+  document.querySelectorAll('#pat-sections input[data-ans]').forEach(function(el){ patFillTot++; if(el.classList.contains('correct')) patFillOk++; });
+  var freeTotal=document.querySelectorAll('.free-item').length;
+  var freeChecked=Object.keys(FREE_STATE).length;
+  var freeGot=0, freeRev=0;
+  Object.keys(SELF).forEach(function(k){ if(SELF[k]==='got') freeGot++; else if(SELF[k]==='rev') freeRev++; });
+  var p4done=0; document.querySelectorAll('#p4-checklist li.done').forEach(function(){p4done++;});
+  var id=identity();
+  return {
+    displayName:id.name, classLabel:id.cls, seat:id.no,
+    email:currentUser?currentUser.email:'',
+    overallPct: total?Math.round(done/total*100):0,
+    crossword:{correct:xwOk,total:151},
+    decode:{correct:dcOk,total:21},
+    part2:{correct:p2Ok,total:p2Tot,sections:p2},
+    patterns:{fill:{correct:patFillOk,total:patFillTot}, free:{total:freeTotal,checked:freeChecked,got:freeGot,review:freeRev}},
+    part4:{checklist:p4done,checklistTotal:7,checked:!!FREE_STATE['p4']},
+    lastActive: serverTs()
+  };
+}
+function scheduleSync(){
+  if(!fbDb||!currentUser) return;
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(syncNow,5000);
+}
+function syncNow(){
+  if(!fbDb||!currentUser) return;
+  var payload=collectProgress();
+  if(!syncedOnce){ payload.startedAt=serverTs(); }
+  fbDb.collection('handoutProgress').doc(currentUser.uid).set(payload,{merge:true})
+    .then(function(){ syncedOnce=true; $('sync-note').textContent='Signed in \u2014 progress synced for your teacher \u2713'; })
+    .catch(function(e){ $('sync-note').textContent='Sync paused (teacher will enable it) \u2014 answers still save on this device.'; });
+}
+function loadTeacherDashboard(){
+  if(!fbDb) return;
+  $('td-status').textContent='Loading\u2026';
+  fbDb.collection('handoutProgress').orderBy('lastActive','desc').limit(100).get()
+  .then(function(snap){
+    tdRows=[];
+    snap.forEach(function(d){ tdRows.push(Object.assign({uid:d.id},d.data())); });
+    renderTeacherTable();
+  }).catch(function(e){ $('td-status').textContent='Could not load student progress: '+e.message+' (the teacher needs to add the handoutProgress Firestore rule \u2014 see README.)'; });
+}
+function fmtTime(ts){
+  if(!ts) return '\u2014';
+  try{ var d=ts.toDate?ts.toDate():new Date(ts); return d.toLocaleString(); }catch(e){ return '\u2014'; }
+}
+function tdStatusOf(pct){ return pct===0?'Not started':pct>=100?'Completed':'In progress'; }
+function renderTeacherTable(){
+  var t=$('td-table');
+  var head='<tr><th>Name</th><th>Class</th><th>No.</th><th>Email</th><th>Overall</th><th>Crossword</th><th>Decode</th><th>Part 2</th><th>Patterns</th><th>Part 4</th><th>Status</th><th>Last active</th></tr>';
+  var rows=tdRows.map(function(r){
+    var pct=r.overallPct||0;
+    var p2=r.part2||{correct:0,total:0};
+    var pat=r.patterns||{fill:{correct:0,total:0},free:{checked:0,got:0,review:0}};
+    var p4=r.part4||{checklist:0,checklistTotal:7};
+    var cw=r.crossword||{correct:0,total:151}, dc=r.decode||{correct:0,total:21};
+    return '<tr><td>'+esc(r.displayName||'\u2014')+'</td><td>'+esc(r.classLabel||'')+'</td><td>'+esc(r.seat||'')+'</td><td>'+esc(r.email||'')+'</td><td><b>'+pct+'%</b></td><td>'+cw.correct+'/'+cw.total+'</td><td>'+dc.correct+'/'+dc.total+'</td><td>'+p2.correct+'/'+p2.total+'</td><td>'+pat.fill.correct+'/'+pat.fill.total+' \u00b7 free '+pat.free.checked+' checked, '+pat.free.got+' got / '+pat.free.review+' review</td><td>'+p4.checklist+'/'+p4.checklistTotal+'</td><td>'+tdStatusOf(pct)+'</td><td>'+fmtTime(r.lastActive)+'</td></tr>';
+  }).join('');
+  t.innerHTML=head+rows;
+  $('td-status').textContent=tdRows.length+' student(s) synced.';
+}
+function exportTeacherCSV(){
+  var head=['Name','Class','No.','Email','Overall %','Crossword','Decode','Part 2','Patterns fill','Free checked','Free got','Free review','Part 4 checklist','Status','Last active'];
+  function q(v){ return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'; }
+  var lines=[head.map(q).join(',')];
+  tdRows.forEach(function(r){
+    var pct=r.overallPct||0;
+    var p2=r.part2||{correct:0,total:0};
+    var pat=r.patterns||{fill:{correct:0,total:0},free:{checked:0,got:0,review:0}};
+    var p4=r.part4||{checklist:0,checklistTotal:7};
+    var cw=r.crossword||{correct:0,total:151}, dc=r.decode||{correct:0,total:21};
+    lines.push([r.displayName||'',r.classLabel||'',r.seat||'',r.email||'',pct,cw.correct+'/'+cw.total,dc.correct+'/'+dc.total,p2.correct+'/'+p2.total,pat.fill.correct+'/'+pat.fill.total,pat.free.checked,pat.free.got,pat.free.review,p4.checklist+'/'+p4.checklistTotal,tdStatusOf(pct),fmtTime(r.lastActive)].map(q).join(','));
+  });
+  var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='lesson9-handout-progress.csv'; a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+}
+
+/* ---------- init ---------- */
+buildXW();
+buildDecode();
+renderSections();
+renderPatterns();
+initP4();
+restoreAll();
+restoreGiven();
+refreshXWState();
+restoreFreeChecks();
+syncDecode();
+initFirebaseTracking();
+computeTotal();
+updateProgress();
+
+</script>
+</body>
+</html>
